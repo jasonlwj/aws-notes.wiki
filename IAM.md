@@ -10,7 +10,7 @@ IAM is universal - your configured entities will span all regions.
   * **Programmatic Access**: Access the AWS API, CLI, SDK, etc. using an *access key ID* & *secret access key* 
   * **Management Console Access**: Login to the AWS Console with an *account name* & *password*
 * Multiple users can be placed in *Groups*
-* The root account is created when first setting up an AWS account. It has complete admin access. **Best practice is to delete this and delegate the access to an admin user in IAM.**
+* The root account is created when first setting up an AWS account. It has complete admin access. **Best practice is to delete the AWS root account access keys, use a dedicated IAM user with admin access instead**
 
 ## Roles
 * Assigned to trusted entities and provides temporary access to AWS resources. Examples of roles being used:
