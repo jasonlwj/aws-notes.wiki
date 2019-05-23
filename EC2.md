@@ -1,5 +1,5 @@
 # Elastic Compute Cloud
-EC2 is essentially a resizable VM in the cloud. Allows scaling an instance's compute capacity depending on the workload or requirements.
+EC2 essentially provides a resizable VM in the cloud. Allows scaling an instance's compute capacity depending on the workload or requirements.
 
 ## Availability
 EC2 instances can be tied to one or more AZs in the same region, and are region-locked unless specified (incurs additional charges).
