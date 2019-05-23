@@ -1,5 +1,55 @@
+# Identity Access Management (IAM)
+The IAM service provides centralised control of your AWS account. The key entities in IAM are **Users**, **Groups**, **Roles** and **Policies**.
+
+## Availability
+IAM is universal and is not affected by regions.
+
 ## Users
-* Provide access to AWS via credentials
-  * Username & password for console access
-  * Access Key ID & Secret Access Key for programmatic access
+* Represents an identity that interacts with AWS
+* Can have the following types of access:
+  * **Programmatic Access**: Access the AWS API, CLI, SDK, etc. using an /access key ID / secret access key/ 
+  * **Management Console Access**: Login to the AWS Console with an /account name and password/
+* Multiple users can be placed in *Groups*
 * The root account is created when first setting up an AWS account. It has complete admin access **Best practice is to delete this and delegate the access to an admin user in IAM.**
+
+## Roles
+* Assigned to trusted entities and provides temporary access to AWS resources.
+
+## Policy Documents
+* A document that defines permissions and access to resources
+* All access is denied by default unless specified otherwise
+* “Deny” rules take priority over “Allow” rules
+* Can be attached to *Users*, *Groups* and *Roles*
+
+### A Sample IAM Policy Document
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "ManageRichardAccessKeys",
+            "Effect": "Allow",
+            "Action": [
+                "iam:*AccessKey*",
+                "iam:GetUser"
+            ],
+            "Resource": "arn:aws:iam::*:user/division_abc/subdivision_xyz/Richard"
+        },
+        {
+            "Sid": "ListForConsole",
+            "Effect": "Allow",
+            "Action": "iam:ListUsers",
+            "Resource": "*"
+        }
+    ]
+}
+```
+
+## Best Practices
+* Activate MFA
+* Give IAM users only the permissions they need
+* Use IAM groups
+* Apply an IAM password policy
+* Use roles for applications that run of EC2 instances
+* Rotate credentials regularly
