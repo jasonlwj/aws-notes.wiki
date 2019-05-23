@@ -13,7 +13,9 @@ IAM is universal your configured entities will span all regions.
 * The root account is created when first setting up an AWS account. It has complete admin access **Best practice is to delete this and delegate the access to an admin user in IAM.**
 
 ## Roles
-* Assigned to trusted entities and provides temporary access to AWS resources.
+* Assigned to trusted entities and provides temporary access to AWS resources. Examples of roles being used:
+  * Assigning a role to an EC2 instance, providing S3 read/write access
+  * Assigning a role to a federated user signed in using an external identity provider (e.g. ActiveDirectory)
 
 ## Policy Documents
 * A document that defines permissions and access to resources
