@@ -2,7 +2,7 @@
 The IAM service provides centralised control of your AWS account. The key entities in IAM are **Users**, **Groups**, **Roles** and **Policies**.
 
 ## Availability
-IAM is universal your configured entities will span all regions.
+IAM is universal - your configured entities will span all regions.
 
 ## Users
 * Represents an identity that interacts with AWS
