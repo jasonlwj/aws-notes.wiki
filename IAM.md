@@ -1,4 +1,4 @@
-# Identity Access Management (IAM)
+# Identity Access Management
 The IAM service provides centralised control of your AWS account. The key entities in IAM are **Users**, **Groups**, **Roles** and **Policies**.
 
 ## Availability
