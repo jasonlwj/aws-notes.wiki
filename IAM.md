@@ -2,13 +2,13 @@
 The IAM service provides centralised control of your AWS account. The key entities in IAM are **Users**, **Groups**, **Roles** and **Policies**.
 
 ## Availability
-IAM is universal and is not affected by regions.
+IAM is universal your configured entities will span all regions.
 
 ## Users
 * Represents an identity that interacts with AWS
 * Can have the following types of access:
-  * **Programmatic Access**: Access the AWS API, CLI, SDK, etc. using an /access key ID / secret access key/ 
-  * **Management Console Access**: Login to the AWS Console with an /account name and password/
+  * **Programmatic Access**: Access the AWS API, CLI, SDK, etc. using an *access key ID* & *secret access key* 
+  * **Management Console Access**: Login to the AWS Console with an *account name* & *password*
 * Multiple users can be placed in *Groups*
 * The root account is created when first setting up an AWS account. It has complete admin access **Best practice is to delete this and delegate the access to an admin user in IAM.**
 
