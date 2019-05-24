@@ -12,6 +12,18 @@ IAM is universal - your configured entities will span across all regions.
 * Multiple users can be placed in *Groups*
 * The root account is created when first setting up an AWS account. It has complete admin access. **Best practice is to delete the AWS root account access keys, use a dedicated IAM user with admin access instead**
 
+### AWS CLI
+Users with programmatic access can use the AWS CLI to interact with AWS resources via the command line.
+
+For general use, the `aws configure` command is the fastest way to set up
+```shell
+aws configure
+AWS Access Key ID [None]: AKIAIOSFODNN7EXAMPLE
+AWS Secret Access Key [None]: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+Default region name [None]: us-west-2
+Default output format [None]: json
+```
+
 ## Roles
 * Assigned to trusted entities and provides temporary access to AWS resources. Examples of roles being used:
   * Assigning a role to an EC2 instance, providing S3 read/write access
