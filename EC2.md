@@ -11,7 +11,7 @@ EC2 instances can be tied to one or more AZs in the same region, and are region-
   * Suitable for apps with steady/predictable usage (e.g. web servers)
   * Upfront payments can further reduce the cost
     * **Convertible RIs** allow changing its attributes during operation
-    * **Scheduled RIs** can be launched within specific time windows
+    * **Scheduled RIs** can be set to launch within specific time windows
 * **Spot Instances**: Bid a price to pay for an instance
   * For apps with flexible start & end times, or apps that are only feasible at very low compute prices
   * These will get terminated (with warning) once the usage price goes above your bid price
