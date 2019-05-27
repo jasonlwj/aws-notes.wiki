@@ -1,14 +1,13 @@
 # Elastic Block Storage
 
-
-## Amazon Elastic Block Store (EBS)
 * A virtual disk in the cloud that provides storage for EC2 instances
 
+## Availability
+* EBS volumes are tied to a specific AZ in which they are auto-replicated
 
-	* EBS volumes are placed in a specific AZ and auto-replicated within that AZ
-	* EBS Volume Types
-		* General Purpose SSD (GP2)
-			* 3 IOPS/GB, up to 10,000IOPS
+## EBS Volume Types
+* General Purpose SSD (GP2)
+* 3 IOPS/GB, up to 10,000IOPS
 		* Provisioned IOPS SSD (IO1)
 			* for I/O intensive apps
 			* up to 20,000IOPS
