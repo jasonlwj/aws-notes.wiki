@@ -1,4 +1,4 @@
-chinese-javascript/aws-notes
+AWS
 * [[IAM]]
 * [[EC2]]
   * [[EBS]]
