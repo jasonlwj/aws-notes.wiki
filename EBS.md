@@ -1,19 +1,14 @@
 # Elastic Block Storage
-
-* A virtual disk in the cloud that provides storage for EC2 instances
+EBS provides a virtual disk in the cloud that provides storage for EC2 instances. An EC2 instance may have multiple EBS volumes attached, with one of them being the boot volume.
 
 ## Availability
 * EBS volumes are tied to a specific AZ in which they are auto-replicated
 
 ## EBS Volume Types
-* General Purpose SSD (GP2)
-* 3 IOPS/GB, up to 10,000IOPS
-		* Provisioned IOPS SSD (IO1)
-			* for I/O intensive apps
-			* up to 20,000IOPS
-		* Throughout Optimized HDD (ST1)
-			* for big data, data warehousing, log processing
-			* HDD volumes cannot be a boot volume
-		* Cold HDD (SC1)
-			* lowest cost storage
-			* for cheap, infrequent access
+| Type | Speed | Notes |
+| --- | --- | --- |
+| General Purpose SSD (GP2) | 3 IOPS/GB, up to 10,000IOPS | General purpose storage. |
+| Provisioned IOPS SSD (IO1) | up to 20,000IOPS | For I/O intensive apps such as large relational or NoSQL databases. Useful if you need more than 10,000 IOPS. |
+| Throughout Optimized HDD (ST1) | Slow | For big data, data warehousing, log processing, etc. Cannot be a boot volume. |
+| Cold HDD (SC1) | Slower | Has the lowest cost for storage. Good for infrequently accessed workloads (e.g. for a file server). Cannot be a boot volume. |
+| Magnetic (Standard) | Slowest | Ancient technology. Lowest cost of all EBS volume types that is bootable. |
