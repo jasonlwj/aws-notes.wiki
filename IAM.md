@@ -15,7 +15,7 @@ IAM is universal - your configured entities will span across all regions.
 ### AWS CLI
 Users with programmatic access can use the AWS CLI to interact with AWS resources via the command line.
 
-For general use, the `aws configure` command is the fastest way to set up
+For general use, the `aws configure` command is the fastest way to set up the AWS CLI.
 ```shell
 $ aws configure
 AWS Access Key ID [None]: AKIAIOSFODNN7EXAMPLE
