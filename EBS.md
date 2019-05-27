@@ -11,4 +11,4 @@ EBS provides a virtual disk in the cloud that provides storage for EC2 instances
 | Provisioned IOPS SSD (IO1) | up to 20,000IOPS | For I/O intensive apps such as large relational or NoSQL databases. Useful if you need more than 10,000 IOPS. |
 | Throughout Optimized HDD (ST1) | Slow | For big data, data warehousing, log processing, etc. Cannot be a boot volume. |
 | Cold HDD (SC1) | Slower | Has the lowest cost for storage. Good for infrequently accessed workloads (e.g. for a file server). Cannot be a boot volume. |
-| Magnetic (Standard) | Slowest | Ancient technology. Lowest cost of all EBS volume types that is bootable. |
+| Magnetic (Standard) | Slowest | Lowest cost of all EBS volume types that is bootable. Useful where lowest storage cost is important. |
