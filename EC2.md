@@ -5,8 +5,8 @@ EC2 essentially provides a resizable VM in the cloud, which are backed by a root
 EC2 instances can be tied to one or more AZs in the same region, and are region-locked unless specified (incurs additional charges).
 
 ## Launching an EC2 Instance
-1. Select the AMI to launch the instance from
-### Amazon Machine Images (AMIs)
+### 1. Select the AMI to launch the instance from
+#### Amazon Machine Images (AMIs)
 An AMI is a template instance that provides the configuration info required to launch an instance. It includes the following:
 * A template for the root volume of the instance (can be EBS snaphots, an OS, or an application server)
 * Launch permissions that control which AWS accounts can use the AMI
