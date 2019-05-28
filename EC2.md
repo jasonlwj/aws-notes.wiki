@@ -20,11 +20,15 @@ Instance types are optimized to fit different use cases. They provide varying co
 A key pair comprises a public key (stored by AWS) and a private key (stored locally on your machine). Accessing an instance requires providing the private key associated with the public key that was chosen for the instance.
 
 It is recommended to store key pairs in the .ssh sub-directory.
+
 Windows location: `C:\user\{username}\.ssh\*.pem`
 
 Mac/Linux location: `~/.ssh/*.pem`
 
 ## Connecting to an Instance
+```shell
+ssh -i {full path of your .pem file} ec2-user@{instance IP address}
+```
 
 ## Pricing Models
 * **On Demand Instances**: Fixed hourly rate
