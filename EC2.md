@@ -1,8 +1,16 @@
 # Elastic Compute Cloud
-EC2 essentially provides a resizable VM in the cloud. Allows scaling an instance's compute capacity depending on the workload or requirements.
+## Overview
+EC2 essentially provides a resizable VM in the cloud, which are backed by a root volume in Amazon EBS.
 
-## Availability
 EC2 instances can be tied to one or more AZs in the same region, and are region-locked unless specified (incurs additional charges).
+
+## Amazon Machine Images (AMIs)
+An AMI is a template instance that provides the configuration info required to launch an instance. It includes the following:
+* A template for the root volume of the instance (can be EBS snaphots, an OS, or an application server)
+* Launch permissions that control which AWS accounts can use the AMI
+* A block device mapping that specifies the volumes to attach to the instance on launch
+
+You can create your own AMI, search for community-made AMIs or select from Amazon's premade AMIs.
 
 ## Pricing Models
 * **On Demand Instances**: Fixed hourly rate
