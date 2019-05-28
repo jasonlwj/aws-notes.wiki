@@ -21,6 +21,7 @@ A key pair comprises a public key (stored by AWS) and a private key (stored loca
 
 It is recommended to store key pairs in the .ssh sub-directory.
 Windows location: `C:\user\{username}\.ssh\*.pem`
+
 Mac/Linux location: `~/.ssh/*.pem`
 
 ## Connecting to an Instance
