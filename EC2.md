@@ -26,7 +26,8 @@ Windows location: `C:\user\{username}\.ssh\*.pem`
 Mac/Linux location: `~/.ssh/*.pem`
 
 ## Connecting to an Instance
-```shell
+Connect using the `ssh` command. The default user is `ec2-user`, and the instance IP address can be found in the AWS console.
+```
 ssh -i {full path of your .pem file} ec2-user@{instance IP address}
 ```
 
