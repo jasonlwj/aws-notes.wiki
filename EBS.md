@@ -1,7 +1,6 @@
 # Elastic Block Storage
 EBS provides a virtual disk in the cloud that provides storage for EC2 instances. An EC2 instance may have multiple EBS volumes attached, with one of them being the boot volume.
 
-## Availability
 EBS volumes are tied to a specific AZ in which they are auto-replicated
 
 ## EBS Volume Types
