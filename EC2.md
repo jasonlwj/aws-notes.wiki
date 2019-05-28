@@ -17,6 +17,13 @@ You can create your own AMI, search for community-made AMIs or select from Amazo
 Instance types are optimized to fit different use cases. They provide varying combinations of CPU, memory, storage, and networking capacity.
 
 ### 3. Secure the instance with a key pair
+A key pair comprises a public key (stored by AWS) and a private key (stored locally on your machine). Accessing an instance requires providing the private key associated with the public key that was chosen for the instance.
+
+It is recommended to store key pairs in the .ssh sub-directory.
+Windows location: `C:\user\{username}\.ssh\*.pem`
+Mac/Linux location: `~/.ssh/*.pem`
+
+## Connecting to an Instance
 
 ## Pricing Models
 * **On Demand Instances**: Fixed hourly rate
