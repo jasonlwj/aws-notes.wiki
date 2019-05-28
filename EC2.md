@@ -6,13 +6,17 @@ EC2 instances can be tied to one or more AZs in the same region, and are region-
 
 ## Launching an EC2 Instance
 ### 1. Select the AMI to launch the instance from
-#### Amazon Machine Images (AMIs)
-An AMI is a template instance that provides the configuration info required to launch an instance. It includes the following:
+An Amazon Machine Image (AMI) is a template instance that provides the configuration info required to launch an instance. It includes the following:
 * A template for the root volume of the instance (can be EBS snaphots, an OS, or an application server)
 * Launch permissions that control which AWS accounts can use the AMI
 * A block device mapping that specifies the volumes to attach to the instance on launch
 
 You can create your own AMI, search for community-made AMIs or select from Amazon's premade AMIs.
+
+### 2. Select the instance type
+Instance types are optimized to fit different use cases. They provide varying combinations of CPU, memory, storage, and networking capacity.
+
+### 3. Secure the instance with a key pair
 
 ## Pricing Models
 * **On Demand Instances**: Fixed hourly rate
