@@ -27,7 +27,7 @@ Default output format [None]: json
 * Assigned to trusted entities and provides temporary access to AWS resources. Examples of roles being used:
   * Assigning a role to an EC2 instance, providing S3 read/write access
   * Assigning a role to a federated user signed in using an external identity provider (e.g. ActiveDirectory)
-* **Roles are preferred over users with access keys, e.g. instead of storing an access key on an EC2 instance's EBS volume, a role should be assigned to the instance providing appropriate access.**
+* Roles are preferred over users with access keys, e.g. instead of storing an access key on an EC2 instance's EBS volume, **a role should be assigned to the instance providing appropriate access.**
 
 ## Policy Documents
 * A document that defines permissions and access to resources
