@@ -1,0 +1,1 @@
+Used for business intelligence; for pulling large and complex datasets. Usually used by management to perform queries on data (such as performance vs targets, etc.)
