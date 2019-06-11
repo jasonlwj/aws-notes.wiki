@@ -4,3 +4,7 @@
   * **[[EBS]]**
 * **[[CodeStar]]**
 * **[[ELB]]**
+* Data
+  * **[[Relational DBs with RDS]]**
+  * **[[NoSQL DBs with DynamoDB]]**
+  * **[[Data Warehousing]]**
