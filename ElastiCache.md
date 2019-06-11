@@ -1,0 +1,1 @@
+Fully-managed in-memory data store and cache service. Currently supports the **Memcached** and **Redis** caching engines.
