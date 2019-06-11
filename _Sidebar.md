@@ -6,6 +6,7 @@
 * **[[ELB]]**
 * **Data**
   * **[[S3]]**
-  * **[[RDBs with RDS]]**
-  * **[[NoSQL DBs with DynamoDB]]**
+  * **[[RDS (SQL)]]**
+  * **[[DynamoDB (NoSQL)]]**
   * **[[Data Warehousing]]**
+  * **[[ElastiCache]]**
