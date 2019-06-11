@@ -8,5 +8,5 @@
   * **[[S3]]**
   * **[[RDS (SQL)]]**
   * **[[DynamoDB (NoSQL)]]**
-  * **[[Data Warehousing]]**
+  * **[[RedShift]]**
   * **[[ElastiCache]]**
