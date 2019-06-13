@@ -1,16 +1,16 @@
 # AWS Notes
 ## Directory
 ### Core Infrastructure
-[[IAM]]: User accounts and identities (you need to think about accounts early on!)
-[[EC2]]: Virtual servers and associated components, including:
-* [[Load Balancers|ELB]]: CLBs and ALBs
-* [[Auto Scaling]]: Capacity scaling (adding and removing servers based on load)
-* [[EBS]]: Network-attached disks
-[[S3]]: Storage of files
-[[Route 53]]: DNS and domain registration
-[[VPC]]: Virtual networking, network security, and co-location; you automatically use
-[[CloudFront]]: CDN for hosting content
-[[CloudWatch]]: Alerts, paging, monitoring
+* [[IAM]]: User accounts and identities (you need to think about accounts early on!)
+* [[EC2]]: Virtual servers and associated components, including:
+  * [[Load Balancers|ELB]]: CLBs and ALBs
+  * [[Auto Scaling]]: Capacity scaling (adding and removing servers based on load)
+  * [[EBS]]: Network-attached disks
+* [[S3]]: Storage of files
+* [[Route 53]]: DNS and domain registration
+* [[VPC]]: Virtual networking, network security, and co-location; you automatically use
+* [[CloudFront]]: CDN for hosting content
+* [[CloudWatch]]: Alerts, paging, monitoring
 ### Managed services
 Existing software solutions you could run on your own, but with managed deployment.
 * [[RDS]]: Managed relational databases (managed MySQL, Postgres, and Amazon’s own Aurora database)
