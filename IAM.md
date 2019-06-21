@@ -29,9 +29,7 @@ Default output format [None]: json
   * Another AWS account belonging to you or 3rd party
   * Web identity (Cognito or any OpenID provider)
   * SAML 2.0 federation e.g your corporate directory
-* Examples of roles being used:
-  * Assigning a role to an EC2 instance, providing S3 read/write access
-  * Assigning a role to a federated user signed in using an external identity provider (e.g. ActiveDirectory)
+* Each role has a set of permissions/policies detailing what accesses they have
 * Roles are preferred over users with access keys, e.g. instead of storing an access key on an EC2 instance's EBS volume, **a role should be assigned to the instance providing appropriate access.**
 
 ## Policy Documents
