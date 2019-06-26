@@ -14,6 +14,8 @@ Takes a point-in-time snapshot of the DB. Unlike auto-backups, these are stored 
 ### Read Replicas (Performance/Scaling)
 Provides up to 5 read-only copies of your prod DB (which get updated via asynchronous replication) to cater for very read-heavy workloads. Each read replica will get its own DNS endpoint.
 
+Read replicas can be promoted to become their own DBs and stop replication.
+
 ### Multi-AZ (Disaster Recovery)
 Creates exact copies of your prod DB in another AZ via synchronous replication. All writes to the primary DB get automatically replicated in the standby DBs. 
 
