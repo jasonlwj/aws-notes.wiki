@@ -16,7 +16,7 @@ EBS volumes are tied to a specific AZ in which they are auto-replicated
 To enable encryption at rest using EC2 and EBS, it must be configured during the creation of the volume.
 
 To encrypt already existing instances, either:
-* enable OS-level encryption (e.g. Windows BitLocker) 
-* clone a snapshot of the volume with encryption enabled, then use it to create an AMI which can be deployed to a new instance.
+* Enable OS-level encryption (e.g. Windows BitLocker).
+* Create a snapshot of the instance. Create a copy with encryption enabled, then use it to create an AMI. Redeploy the EC2 instance and delete the old instance.
 
 Additional attached volumes can be encrypted via the console, CLI or API.
