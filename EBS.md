@@ -13,8 +13,8 @@ EBS volumes are tied to a specific AZ in which they are auto-replicated
 | Magnetic (Standard) | Slowest | Lowest cost of all EBS volume types that is bootable. Useful where lowest storage cost is important. |
 
 ## Encryption
-EBS root volumes can be encrypted via 
+EBS root volumes can be encrypted during the creation of the instance. They can also be encrypted on already existing instances, by:
 * OS-level encryption (e.g. Windows BitLocker) 
-* cloning a snapshot of the volume with encryption then using it to create an AMI
+* Cloning a snapshot of the volume with encryption then using it to create an AMI
 
 Additional attached volumes can be encrypted via the console, CLI or API.
