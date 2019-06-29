@@ -12,5 +12,5 @@ Memcached provides a simple caching solution that best supports object caching a
 ### Redis
 ElastiCache manages Redis more as a relational database, i.e. Redis clusters are managed as persistent, stateful entities that include using *multi-AZ redundancy* for handling failover (similar to RDS).
 
-Redis supports complex data structures, hence would be ideal in cases where sorting and ranking datasets in memory are important (e.g. such as in leaderboards).
+Redis supports complex data structures, hence would be ideal in cases where sorting and ranking datasets in memory are important (e.g. such as in leaderboards for games).
 
