@@ -8,6 +8,6 @@ EBS volumes are tied to a specific AZ in which they are auto-replicated
 | --- | --- | --- |
 | General Purpose SSD (GP2) | 3 IOPS/GB, up to 10,000 IOPS | General purpose storage. |
 | Provisioned IOPS SSD (IO1) | up to 20,000 IOPS | For I/O intensive apps such as large relational or NoSQL databases. Useful if you need more than 10,000 IOPS. |
-| Throughout Optimized HDD (ST1) | Slow | Low-cost option for high-throughput workloads. For big data, data warehousing, log processing, etc. Cannot be a boot volume. |
+| Throughout Optimized HDD (ST1) | Slow | Cheap HDD-based alternative that can support high-throughput workloads. For big data, data warehousing, log processing, etc. Cannot be a boot volume. |
 | Cold HDD (SC1) | Slower | Has the lowest cost for storage. Good for infrequently accessed workloads (e.g. for a file server). Cannot be a boot volume. |
 | Magnetic (Standard) | Slowest | Lowest cost of all EBS volume types that is bootable. Useful where lowest storage cost is important. |
