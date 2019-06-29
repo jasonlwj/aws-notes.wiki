@@ -65,8 +65,8 @@ Default output format [None]: json
 
 ## Best Practices
 * Activate MFA
-* Give IAM users only the permissions they need
-* Use IAM groups
+* **Least Prviliege** - Give users the minimum amount of access required
+* **Use Groups** - apply IAM policies to groups instead of individual users.
 * Apply an IAM password policy
 * Use roles for applications that run of EC2 instances
 * Rotate credentials regularly
