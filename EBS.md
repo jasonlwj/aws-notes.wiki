@@ -11,3 +11,10 @@ EBS volumes are tied to a specific AZ in which they are auto-replicated
 | Throughout Optimized HDD (ST1) | Slow | Cheap HDD-based alternative that can support high-throughput workloads. For big data, data warehousing, log processing, etc. Cannot be a boot volume. |
 | Cold HDD (SC1) | Slower | Has the lowest cost for storage. Good for infrequently accessed workloads (e.g. for a file server). Cannot be a boot volume. |
 | Magnetic (Standard) | Slowest | Lowest cost of all EBS volume types that is bootable. Useful where lowest storage cost is important. |
+
+## Encryption
+EBS root volumes can be encrypted via 
+* OS-level encryption (e.g. Windows BitLocker) 
+* cloning a snapshot of the volume with encryption then using it to create an AMI
+
+Additional attached volumes can be encrypted via the console, CLI or API.
