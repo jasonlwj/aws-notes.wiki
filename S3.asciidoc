@@ -1,3 +1,23 @@
 # Simple Storage Service
 
-https://aws.amazon.com/getting-started/tutorials/backup-to-s3-cli/
+S3 provides object storage in the cloud with 99.99999999999% durability. It allows storage of files from 0-5TB in size, and offers storage for unlimited number of items.
+
+## S3 Objects
+Objects in S3 consist of the following:
+* **Key** - the unique name of the object
+* **Value** - the content
+* **Version ID** - allows for version control
+* **Metadata** - any additional meaningful user-defined data
+* **Subresources** (specific to the bucket)
+  * Bucket policies / ACLs
+  * Cross-Origin Resource Sharing (CORS) - policies on accessing the contents of a bucket from another bucket
+  * Transfer Acceleration
+
+## Buckets
+S3 buckets are containers for objects. They are used to identify the location of an object, and bucket names must be **globally unique**. 
+
+General form of an S3 bucket URL: `http://s3.aws-region.amazonaws.com/bucket`
+
+## Data Consistency Model
+* **Read after Write** consistency for PUTs of new objects i.e. after inserting an object for the first time, it is immediately accessible.
+* **Eventual Consistency** for DELETEs and overwriting with PUTs i.e. may take some time to propagate.
