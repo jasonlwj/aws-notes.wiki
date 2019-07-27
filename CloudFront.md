@@ -1,8 +1,10 @@
 # CloudFront
-CloudFront is Amazon's CDN service that uses **Edge Locations** around the world to distribute cached content to users. Requests for your content are automatically routed to the nearest Edge Location to ensure best possible performance.
+CloudFront is Amazon's CDN service that uses **Edge Locations** around the world to distribute cached content to users. Requests for your content are automatically routed to the nearest Edge Location to ensure best possible performance. CloudFront is also used by S3 Transfer Acceleration to reduce latency for S3 uploads.
+
+Objects on CloudFront are cached based on the TTL. You can manually clear cached objects at an extra charge.
 
 ## Terminology
-* **Edge Location**: The location where content is cached to be accessed by users.
+* **Edge Location**: The location where content is cached to be accessed by users. These are READ/WRITE.
 * **CDN**: A collection of Edge Locations that can distribute content around the world.
 * **Origin**: The origin of all files the CDN will distribute. E.g. 
   * an S3 bucket hosting some images, or hosting a static website
@@ -11,7 +13,7 @@ CloudFront is Amazon's CDN service that uses **Edge Locations** around the world
   * a DNS endpoint using Route53
   * any origin server, even non-AWS
 * **Distribution**: The name of the CDN.
-  * **Web Distrubtion**: Used for websites (HTTP/HTTPS). Can be either an S3 bucket or a web server (EC2/non-AWS). Cannot serve multimedia content.
+  * **Web Distribution**: Used for websites (HTTP/HTTPS). Can be either an S3 bucket or a web server (EC2/non-AWS). Cannot serve multimedia content.
   * **RTMP Distrubtion**: Uses RTMP for media streaming and flash multimedia content. Probably what Netflix uses.
 
 ## General Overview
