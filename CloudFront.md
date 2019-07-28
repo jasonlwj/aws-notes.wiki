@@ -16,4 +16,6 @@ Objects on CloudFront are cached based on the TTL. You can manually clear cached
   * **Web Distribution**: Used for delivering content over HTTP/HTTPS. Can be either an S3 bucket or a web server (EC2/non-AWS). Cannot serve multimedia content.
   * **RTMP Distrubtion**: Uses RTMP for media streaming and flash multimedia content. Probably what Netflix uses.
 
-## General Overview
+## Distribution Settings
+* **Restrict User Access**: Require signed URLs or cookies to access cached content e.g. when distributing paid content.
+
