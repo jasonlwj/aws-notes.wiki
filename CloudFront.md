@@ -3,6 +3,8 @@ CloudFront is Amazon's CDN service that uses **Edge Locations** around the world
 
 Objects on CloudFront are cached based on the TTL. You can manually **invalidate** (clear and refresh) cached objects for an extra charge.
 
+Whenever there is new content on a CloudFront distribution, the first user request will have a longer response time as the content is not cached yet. Subsequent requests to the same content will be much quicker.
+
 ## Terminology
 * **Edge Location**: The location where content is cached to be accessed by users. These are READ/WRITE.
 * **CDN**: A collection of Edge Locations that can distribute content around the world.
