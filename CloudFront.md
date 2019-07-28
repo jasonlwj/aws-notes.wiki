@@ -1,7 +1,7 @@
 # CloudFront
 CloudFront is Amazon's CDN service that uses **Edge Locations** around the world to distribute cached content to users. Requests for your content are automatically routed to the nearest Edge Location to ensure best possible performance. CloudFront is also used by S3 Transfer Acceleration to reduce latency for S3 uploads.
 
-Objects on CloudFront are cached based on the TTL. You can manually clear cached objects at an extra charge.
+Objects on CloudFront are cached based on the TTL. You can manually **invalidate** (clear and refresh) cached objects for an extra charge.
 
 ## Terminology
 * **Edge Location**: The location where content is cached to be accessed by users. These are READ/WRITE.
