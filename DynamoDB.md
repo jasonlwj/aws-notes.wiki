@@ -11,5 +11,11 @@ DynamoDB supports both the document and key-value pair models. Supported data ty
 * XML
 * JSON
 
+## Read Consistency
+
+DynamoDB supports eventually consistent and strongly consistent reads.
+* **Eventually consistent** - Consistency across all copies of data is usually reached within a few seconds.
+* **Strongly consistent** - Immediately reflects all successful write operations to the database.
+
 ## Access
 Access to DynamoDB is controlled using IAM policies. Fine-grained access can be provisioned in the "Condition" parameter, e.g. for comparing with the partition key, use `dynamodb:LeadingKeys`. Can be used for providing access only to records where the partition key matches with a user id, for example.
