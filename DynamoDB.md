@@ -1,4 +1,15 @@
-DynamoDB is a fully-managed NoSQL DB service.
+DynamoDB is a fully-managed serverless NoSQL DB service. 
 
-## Reference
-- NoSQL **Databases** comprise of **collections** (tables), which contain a set of **documents** (rows). Each document is made up of **key value pairs** (fields). 
+## Data Structure
+A database consists of **tables**, containing a set of **items**, which have **attributes**. Primary keys in DynamoDB have 2 types: **Partition** and **Composite**.
+
+* A **Partition Key** is a single unique attribute. It is hashed and the result determines its physical location in storage.
+* A **Composite Key** is comprised of a Partition Key and a secondary Sort Key.
+
+DynamoDB supports both the document and key-value pair models. Supported data types are:
+* HTML
+* XML
+* JSON
+
+## Access
+Access to DynamoDB is controlled using IAM policies. Fine-grained access can be provisioned in the "Condition" parameter, e.g. for comparing with the partition key, use `dynamodb:LeadingKeys`. Can be used for providing access only to records where the partition key matches with a user id, for example.
