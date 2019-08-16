@@ -1,6 +1,8 @@
 # API Gateway
 
-Fully-managed service for creating and maintaining REST and WebSocket APIs. API Gateway is serverless. API Gateway can also be configured as a SOAP Webservice passthrough (this is some ancient tech right here).
+A Fully-managed service for creating and maintaining REST and WebSocket APIs. API Gateway is serverless. API Gateway can also be configured as a SOAP Webservice passthrough (this is some ancient tech right here).
+
+API endpoints can be cached to accommodate for frequent similar requests.
 
 ## Throttling
 
