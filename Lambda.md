@@ -1,5 +1,5 @@
 # Lambda
-AWS Lambda is an event-driven serverless computing platform. It will run code provided by the user in response to events, and all the resources required when running a Lambda instance are automatically provisioned and managed by AWS. 
+AWS Lambda is an event-driven serverless computing platform. It will run code provided by the user in response to events, and all the resources required when running a Lambda instance are automatically provisioned and managed by AWS. You can set an execution time to determine how long a function should run before timing out.
 
 AWS Lambda currently supports the following languages for its function code:
 * **NodeJS**
@@ -20,6 +20,10 @@ Lambda allows publishing multiple versions of the same function.
 * Once a version is published it is immutable.
 
 Traffic can be split to different function versions (e.g. for Blue/Green testing). Traffic cannot be split to `$latest` directly, instead create an alias that points to latest and split traffic to there.
+
+## Common Errors
+### Larger workloads are not being processed.
+Increase the function's execution time.
 
 ## Terminology
 **Serverless**: You don't manually manage or provision servers to run your code. AWS does it for you. You get charged based on how much resources you use, not by pre-purchased units of capacity.
