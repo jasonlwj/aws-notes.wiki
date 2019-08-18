@@ -22,8 +22,8 @@ A *secondary index* is a data structure containing a subset of attributes from a
 
 DynamoDB supports 2 types of secondary indexes:
 
-* **Global Secondary Index (GSI)**: Same partition key as the base table's with a different sort key. Limit of 5 per table. Must be provisioned during table creation.
-* **Local Secondary Index (LSI)**: Different partition and sort keys compared to the base table. Limit of 20 per table. Can be provisioned any time. More expensive option.
+* **Local Secondary Index (LSI)**: Same partition key as the base table's with a different sort key. Limit of 5 per table. Must be provisioned during table creation.
+* **Global Secondary Index (GSI)**: Different partition and sort keys compared to the base table. Limit of 20 per table. Can be provisioned any time. More expensive option.
 
 ## Read Consistency
 
