@@ -68,3 +68,6 @@ In-memory caching for DynamoDB tables. Improves response times for **Eventually 
 
 ## Access
 Access to DynamoDB is controlled using IAM policies. Fine-grained access can be provisioned in the "Condition" parameter, e.g. for comparing with the partition key, use `dynamodb:LeadingKeys`. Can be used for providing access only to records where the partition key matches with a user id, for example.
+
+## Transactions
+DynamoDB transactions incorporate operations across multiple items and tables into a single ACID (atomic, consistent, isolated, durable) transaction.
