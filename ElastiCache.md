@@ -20,6 +20,3 @@ Only cache data when it is requested. Cache miss penalty on initial request. Cha
 
 ### Write-Through
 Every database write will write to the cache as well. Data is never stale however there will be alot more operations to perform; and these resources are wasted if most of the data is never used.
-
-## Transactions
-DynamoDB transactions incorporate operations across multiple items and tables into a single ACID (atomic, consistent, isolated, durable) transaction.
