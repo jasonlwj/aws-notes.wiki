@@ -55,6 +55,8 @@ Each item is 512B in size.
 1. Calculate how many Capacity Units required for each write; 512B / 1kB = 0.5 (rounded up to 1)
 3. Multiply by number of writes per second required; 100 * 1 = 100 Write Capacity Units required.
 
+DynamoDB also supports *On-Demand* capacity which instantly scales up and down throughput based on the application's activity. Pay-per-use pricing model, good for unpredictable workloads.
+
 ## Read Consistency
 
 DynamoDB supports eventually consistent and strongly consistent reads.
