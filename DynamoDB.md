@@ -25,6 +25,36 @@ DynamoDB supports 2 types of secondary indexes:
 * **Local Secondary Index (LSI)**: Same partition key as the base table's with a different sort key. Limit of 5 per table. Must be provisioned during table creation.
 * **Global Secondary Index (GSI)**: Different partition and sort keys compared to the base table. Limit of 20 per table. Can be provisioned any time. More expensive option.
 
+## Working with Tables
+### Operations
+By default, retrieving items from a table returns all data attributes. Use the `ProjectionExpression` parameter to refine the results.
+
+A *query* operation returns items in a table based on the specified value for only the Primary Key attribute. Use the `ScanIndexForward` parameter (bool) to sort the  results based on sort key (default ascending).
+
+A *scan* operation examines every item in a table. Additional filters can then be applied to refine the results. Less efficient than query operations.
+
+### Managing Throughput
+DynamoDB *Provisioned Throughput* is measured in Capacity Units. A write capacity unit represents one write per second, for an item up to 1 KB in size. A read capacity unit represents one strongly consistent read per second, or two eventually consistent reads per second, for an item up to 4 KB in size.
+* 1 * Write Capacity Unit = 1 * 1kB WPS
+* 1 * Read Capacity Unit = 1 * 4kB Strongly Consistent RPS = 2 * 4kB Eventually Consistent RPS
+
+**e.g. Calculating Strongly Consistent Read Capacity Units**
+You want to read 80 items per second. 
+Each item is 3kB in size.
+You need Strongly Consistent reads.
+
+1. Calculate how many Capacity Units required for each read; 3kB / 4kB = 0.75 (rounded up to 1)
+2. Multiple by number of reads per second required; 80 * 1 = 80 Read Capacity Units required.
+
+For Eventually Consistent reads, divide the result by 2.
+
+**e.g. Calculating Write Capacity Units**
+You want to write 420 items per second.
+Each item is 512B in size.
+
+1. Calculate how many Capacity Units required for each write; 512B / 1kB = 0.5 (rounded up to 1)
+3. Multiply by number of writes per second required; 100 * 1 = 100 Write Capacity Units required.
+
 ## Read Consistency
 
 DynamoDB supports eventually consistent and strongly consistent reads.
