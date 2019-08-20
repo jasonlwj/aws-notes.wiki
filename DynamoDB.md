@@ -57,6 +57,9 @@ Each item is 512B in size.
 
 DynamoDB also supports *On-Demand* capacity which instantly scales up and down throughput based on the application's activity. Pay-per-use pricing model, good for unpredictable workloads.
 
+### Time to Live
+Setting a *Time to Live* (TTL) for items in at able will define an item will expire and be marked for deletion. The value is stored as a user-defined attribute in the table, and the value format is in *epoch time* (number of seconds elapsed since 01/01/1970).
+
 ## Read Consistency
 
 DynamoDB supports eventually consistent and strongly consistent reads.
