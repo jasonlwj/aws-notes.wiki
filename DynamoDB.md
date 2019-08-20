@@ -82,3 +82,8 @@ Access to DynamoDB is controlled using IAM policies. Fine-grained access can be 
 
 ## Transactions
 DynamoDB transactions incorporate operations across multiple items and tables into a single ACID (atomic, consistent, isolated, durable) transaction.
+
+## Errors
+### ProvisionedThroughputExceeded
+The number of requests is too high. If using the AWS SDK this gets automatically resolved since it implements Exponential Backoff (keep retrying with longer waits between each attempt). If wait time starts to exceed 1 minute, consider increasing the RCUs/WCUs or using DAX.
+
