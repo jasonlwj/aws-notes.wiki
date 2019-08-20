@@ -11,20 +11,6 @@ DynamoDB supports both the document and key-value pair models. Supported data ty
 * XML
 * JSON
 
-### Indexing
-Upon creating a table the primary key must be specified (partition or composite). Primary keys must be unique; this will provide fast access to items when querying. To allow efficient access to data with attributes other than the primary key, secondary indexes can be used.
-
-A *secondary index* is a data structure containing a subset of attributes from a table, along with an *alternate key* which differs from the primary key in the *base table*. When creating a secondary index, you specify which attributes to *project* to the index. There are 3 options:
-
-* **KEYS_ONLY**: Only include the index's alternate key and the base table's primary key.
-* **ALL**: Everything in the base table.
-* **INCLUDE**: Manually choose which attributes to project.
-
-DynamoDB supports 2 types of secondary indexes:
-
-* **Local Secondary Index (LSI)**: Same partition key as the base table's with a different sort key. Limit of 5 per table. Must be provisioned during table creation.
-* **Global Secondary Index (GSI)**: Different partition and sort keys compared to the base table. Limit of 20 per table. Can be provisioned any time. More expensive option.
-
 ## Working with Tables
 ### Operations
 By default, retrieving items from a table returns all data attributes. Use the `ProjectionExpression` parameter to refine the results.
@@ -60,6 +46,23 @@ DynamoDB also supports *On-Demand* capacity which instantly scales up and down t
 ### Time to Live
 Setting a *Time to Live* (TTL) for items in at able will define an item will expire and be marked for deletion. The value is stored as a user-defined attribute in the table, and the value format is in *epoch time* (number of seconds elapsed since 01/01/1970).
 
+## Indexing
+Upon creating a table the primary key must be specified (partition or composite). Primary keys must be unique; this will provide fast access to items when querying. To allow efficient access to data with attributes other than the primary key, secondary indexes can be used.
+
+A *secondary index* is a data structure containing a subset of attributes from a table, along with an *alternate key* which differs from the primary key in the *base table*. When creating a secondary index, you specify which attributes to *project* to the index. There are 3 options:
+
+* **KEYS_ONLY**: Only include the index's alternate key and the base table's primary key.
+* **ALL**: Everything in the base table.
+* **INCLUDE**: Manually choose which attributes to project.
+
+DynamoDB supports 2 types of secondary indexes; *Local Secondary Indexes (LSI)* and *Global Secondary Indexes (GSI)*.
+
+### Local Secondary Index (LSI)
+Same partition key as the base table's with a different sort key. Limit of 5 per table. Must be provisioned during table creation.
+
+### Global Secondary Index (GSI)
+Different partition and sort keys compared to the base table. Limit of 20 per table. Can be provisioned any time. More expensive option.
+
 ## Read Consistency
 
 DynamoDB supports eventually consistent and strongly consistent reads.
@@ -68,6 +71,11 @@ DynamoDB supports eventually consistent and strongly consistent reads.
 
 ## DynamoDB Accelerator (DAX)
 In-memory caching for DynamoDB tables. Improves response times for **Eventually Consistent Reads** only. 
+
+## DynamoDB Streams
+DynamoDB can store a log of writes to a table in the form of *streams*. These are updated in real time, hence can be used as a source trigger for Lambda functions. Stream data is stored for only 24 hours.
+
+![](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/images/streams-endpoints.png)
 
 ## Access
 Access to DynamoDB is controlled using IAM policies. Fine-grained access can be provisioned in the "Condition" parameter, e.g. for comparing with the partition key, use `dynamodb:LeadingKeys`. Can be used for providing access only to records where the partition key matches with a user id, for example.
