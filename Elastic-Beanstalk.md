@@ -14,4 +14,10 @@ An *environment* is a collection of AWS resources running an application version
 ### Environment Configuration
 An *environment configuration* is a collection of parameters and settings that define how an environment behaves.
 
+## Using Elastic Beanstalk
+1. Create an application
+2. Upload an application version source bundle (e.g. a Java .war file)
+3. Elastic Beanstalk automatically launches an environment to run the uploaded application version
+4. You can now manage your environment, and deploy new application versions.
+
 ![](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/images/clearbox-flow-00.png)
