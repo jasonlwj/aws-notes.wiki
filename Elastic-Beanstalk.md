@@ -1,6 +1,8 @@
 # Elastic Beanstalk
 Elastic Beanstalk is a service for deploying and scaling web applications, and handles the provisioning of the underlying resources needed e.g. S3, ELB, EC2 with Auto-Scaling.
 
+**Languages Supported**: Java, PHP, Python, Ruby, Go, Docker, .NET, Node.js
+
 ## Concepts
 ### Application
 An *application* is a collection of *environments*, *versions* and *environment configurations*.
@@ -22,16 +24,6 @@ An *environment configuration* is a collection of parameters and settings that d
 
 ![](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/images/clearbox-flow-00.png)
 
-### Languages Supported
-* Java
-* PHP
-* Python
-* Ruby
-* Go
-* Docker
-* .NET
-* Node.js
-
 ## Deployments
 Elastic Beanstalk supports the several options for processing deployments.
 
@@ -46,3 +38,6 @@ Deploy the new version in batches, but first launch a new batch of instances to 
 
 ### Immutable
 Deploy the new version to a fresh group of instances. Maintains full capacity, preferred option for mission critical production systems.
+
+## Advanced Configuration
+You can add Elastic Beanstalk configuration files to a web application's source code to customise the AWS resources that it contains. Configuration files are `YAML`/`JSON`-formatted with a `.config` extension, placed in `/.ebextensions` located in the top level directory of the application source code bundle.
