@@ -1,5 +1,5 @@
 # Elastic Beanstalk
-Elastic Beanstalk is a service for deploying and scaling web applications, and handles the orchestration of the underlying infrastructure e.g. S3, ELB, EC2 with Auto-Scaling. 
+Elastic Beanstalk is a service for deploying and scaling web applications, and handles the provisioning of the underlying resources needed e.g. S3, ELB, EC2 with Auto-Scaling.
 
 ## Concepts
 ### Application
@@ -21,3 +21,28 @@ An *environment configuration* is a collection of parameters and settings that d
 4. You can now manage your environment, and deploy new application versions.
 
 ![](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/images/clearbox-flow-00.png)
+
+### Languages Supported
+* Java
+* PHP
+* Python
+* Ruby
+* Go
+* Docker
+* .NET
+* Node.js
+
+## Deployments
+Elastic Beanstalk supports the several options for processing deployments.
+
+### All at once
+Deploy the new version to all instances simultaneously. All instances in the environment are out of services during deployment.
+
+### Rolling
+Deploy the new version in batches (of instances). Each batch is taken out of service during deployment, while the remaining batches stay online. Reduced capacity during deployment as there are less instances running at once.
+
+### Rolling with additional batch
+Deploy the new version in batches, but first launch a new batch of instances to ensure full capacity during deployment.
+
+### Immutable
+Deploy the new version to a fresh group of instances. Maintains full capacity, preferred option for mission critical production systems.
