@@ -24,6 +24,17 @@ An *environment configuration* is a collection of parameters and settings that d
 
 ![](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/images/clearbox-flow-00.png)
 
+## Environment Configuration
+### Adding an RDS instance
+There are 2 options for adding an RDS instances to an Elastic Beanstalk environment:
+* Launch within Elastic Beanstalk
+  * The RDS instances lives and dies (terminates) with the environment.
+  * Suitable for dev/test environments.
+  * Don't even think about using this in production.
+* Launch outside of Elastic Beanstalk
+  * Launch the RDS instance independently then connect to the environment. Additional configuration steps required - security group & connection info.
+  * Suitable for production environments.
+
 ## Deployments
 Elastic Beanstalk supports the several options for processing deployments.
 
