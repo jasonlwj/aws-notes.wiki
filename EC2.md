@@ -44,3 +44,8 @@ ssh -i {full path of your .pem file} ec2-user@{instance IP address}
   * These will get terminated (with warning) once the usage price goes above your bid price
 * **Dedicated Hosts**: A physical dedicated server
   * Useful for using existing server-bound software licenses or regulations that don't allow multi-tenancy
+
+## Monitoring
+To collect logs from your Amazon EC2 instances and on-premises servers into CloudWatch Logs, AWS offers two options:
+* The unified CloudWatch agent - Supported on all operating systems. Also supports collecting custom metrics using StatsD or collectd.
+* CloudWatch Logs Agent - *DEPRECATING*; only supported on Linux servers.
