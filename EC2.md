@@ -48,4 +48,4 @@ ssh -i {full path of your .pem file} ec2-user@{instance IP address}
 ## Monitoring
 To collect logs from your Amazon EC2 instances and on-premises servers into CloudWatch Logs, AWS offers two options:
 * The unified CloudWatch agent - Supported on all operating systems. Also supports collecting custom metrics using StatsD or collectd.
-* CloudWatch Logs Agent - *DEPRECATING*; only supported on Linux servers.
+* CloudWatch Logs Agent - **DEPRECATING**; only supported on Linux servers.
