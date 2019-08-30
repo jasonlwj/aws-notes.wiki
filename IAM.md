@@ -30,7 +30,10 @@ Default output format [None]: json
   * Web identity (Cognito or any OpenID provider)
   * SAML 2.0 federation e.g your corporate directory
 * Each role has a set of permissions/policies detailing what accesses they have
-* Roles are preferred over users with access keys, e.g. instead of storing an access key on an EC2 instance's EBS volume, **a role should be assigned to the instance providing appropriate access.**
+* Roles are preferred over users with access keys
+
+### Instance Profiles
+An *instance profile* is a container for an IAM role that, when applied to an EC2 instance, will provide the role's policies on applications running within the EC2 instance. 
 
 ## Policy Documents
 * A document that defines permissions and access to resources
