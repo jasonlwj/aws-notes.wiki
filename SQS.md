@@ -2,7 +2,7 @@
 SQS is a hosted queuing service that allows decoupling the components of an application so that they are independent. It provides a generic web services API and it can be accessed by any programming language that the AWS SDK supports. 
 
 ## How SQS Works
-A queue in SQS consists of a pool of distributed servers which an application's components can push or pull messages from. When SQS receives a message, it is stored redundantly across the pool of SQS servers.
+A queue in SQS consists of a pool of distributed servers which an application's components can push or pull messages from. SQS messages are max 256kB. When SQS receives a message, it is stored redundantly across the pool of SQS servers.
 
 The following scenario describes the lifecycle of an Amazon SQS message in a queue, from creation to deletion.
 
