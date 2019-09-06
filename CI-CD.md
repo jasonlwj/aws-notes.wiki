@@ -60,12 +60,12 @@ hooks:
 * `hooks`: Specify scripts that need to run at set points in the deployment lifecycle e.g. to unzip the application files prior to deployment, run functional tests on the newly deployed application, and to de-register and re-register instances with a load balancer.
 
 The run order for hooks in a CodeDeploy deployment:
-* **BeforeBlockTraffic** -> **BlockTraffic** -> **AfterBlockTraffic**
-* **ApplicationStop**
-* **BeforeInstall** -> **Install** -> **AfterInstall**
-* **ApplicationStart**
-* **ValidateService**
-* **BeforeAllowTraffic** -> **AllowTraffic** -> **AfterAllowTraffic**
+1. **BeforeBlockTraffic** -> **BlockTraffic** -> **AfterBlockTraffic**
+2. **ApplicationStop**
+3. **BeforeInstall** -> **Install** -> **AfterInstall**
+4. **ApplicationStart**
+5. **ValidateService**
+6. **BeforeAllowTraffic** -> **AllowTraffic** -> **AfterAllowTraffic**
 
 Example `appspec.yml` File for EC2
 ```yml
