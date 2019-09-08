@@ -45,6 +45,14 @@ A cluster is a **logical** grouping of resources. ECS downloads your container i
 Amazon ECR is a managed AWS Docker registry service. Developers can use the Docker CLI to push, pull, and manage images.
 
 To push a Docker image to an ECR repository, run the following commands (can be copied from the AWS console):
-1. `docker build -t myimagerepo`
-2. `docker tag myimagerepo:latest 725350006743.dkr.ecr.eu-central-1.amazonaws.com/myimagerepo:latest`
-3. `docker push 725350006743.dkr.ecr.eu-central-1.amazonaws.com/myimagerepo:latest`
+1. Authenticate your Docker client to your registry.
+`$(aws ecr get-login --no-include-email --region ap-southeast-2)`
+2. Build the Docker image.
+`docker build -t myimagerepo .`
+3. Tag the image so it can be pushed to the repository.
+`docker tag myimagerepo:latest 725350006743.dkr.ecr.ap-southeast-2.amazonaws.com/myimagerepo:latest`
+4. Push the image to the repository.
+`docker push 725350006743.dkr.ecr.ap-southeast-2.amazonaws.com/myimagerepo:latest`
+
+## CodeBuild
+Amazon CodeBuild can be used to build Docker images and push then to an ECR repository. The commands are placed in **either** a `buildpsec.yml` file located in the source code root directory, or within the console form when launching a build.
