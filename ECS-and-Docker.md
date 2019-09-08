@@ -5,6 +5,8 @@ ECS is a fully-managed service for running Docker applications on a scalable clu
 ## Containers & Images
 A Docker *container* is a standardized unit of software development, containing everything that your software application needs to run: code, runtime, system tools, system libraries, etc. Containers are created from a read-only template called an *image*.
 
+Images are typically built from a Dockerfile, a plain text file that specifies all of the components that are included in the container. These images are then stored in a registry from which they can be downloaded and run on your cluster.
+
 ## Task Definitions
 A *task definition* is a JSON file that desibes 1-10 containers that form the application. Task definitions specify various parameters for the application e.g. which containers to use, which launch type to use, which ports should be opened for your application, and what data volumes should be used with the containers in the task.
 
@@ -39,5 +41,10 @@ A cluster is a **logical** grouping of resources. ECS downloads your container i
 ![](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/images/overview-containeragent-fargate.png)
 
 # Integration with other AWS services
-## ECR
+## ECR (Elastic Container Registry)
 Amazon ECR is a managed AWS Docker registry service. Developers can use the Docker CLI to push, pull, and manage images.
+
+To push a Docker image to an ECR repository, run the following commands (can be copied from the AWS console):
+1. `docker build -t myimagerepo`
+2. `docker tag myimagerepo:latest 725350006743.dkr.ecr.eu-central-1.amazonaws.com/myimagerepo:latest`
+3. `docker push 725350006743.dkr.ecr.eu-central-1.amazonaws.com/myimagerepo:latest`
