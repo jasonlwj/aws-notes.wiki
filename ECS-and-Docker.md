@@ -1,0 +1,43 @@
+# Elastic Container Service (ECS)
+ECS is a fully-managed service for running Docker applications on a scalable cluster.
+
+# Concepts
+## Containers & Images
+A Docker *container* is a standardized unit of software development, containing everything that your software application needs to run: code, runtime, system tools, system libraries, etc. Containers are created from a read-only template called an *image*.
+
+## Task Definitions
+A *task definition* is a JSON file that desibes 1-10 containers that form the application. Task definitions specify various parameters for the application e.g. which containers to use, which launch type to use, which ports should be opened for your application, and what data volumes should be used with the containers in the task.
+
+Example of a task definition containing a single container that runs an NGINX web server using the Fargate launch type:
+```json
+{
+    "family": "webserver",
+    "containerDefinitions": [
+        {
+            "name": "web",
+            "image": "nginx",
+            "memory": "100",
+            "cpu": "99"
+        },
+    ],
+    "requiresCompatibilities": [
+        "FARGATE"
+    ],
+    "networkMode": "awsvpc",
+    "memory": "512",
+    "cpu": "256",
+}
+```
+
+## Tasks & Scheduling
+A *task* is an instantiation of a task definition within a cluster. 
+![](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/images/overview-service-fargate.png)
+
+## Clusters
+A cluster is a **logical** grouping of resources. ECS downloads your container images from a specified registry, and runs those images within your cluster. The Amazon ECS *container agent* runs on each infrastructure resource within a cluster. It sends information about the resource's current running tasks and resource utilization to ECS, and starts and stops tasks whenever it receives a request from ECS.
+
+![](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/images/overview-containeragent-fargate.png)
+
+# Integration with other AWS services
+## ECR
+Amazon ECR is a managed AWS Docker registry service. Developers can use the Docker CLI to push, pull, and manage images.
