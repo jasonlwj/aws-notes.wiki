@@ -1,0 +1,2 @@
+# Cognito
+AWS Cognito is an Identity Broker which handles interaction between your applications and a Web ID provider (Google, Facebook, Amazon). Following successfull authentication, the user receives an authentication code from the Web ID provider, which gets traded for temporary AWS security credentials e.g. to access data in S3 or DynamoDB.
