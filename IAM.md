@@ -74,7 +74,7 @@ An *instance profile* is a container for an IAM role that, when applied to an EC
 ```
 
 # IAM Policy Simulator
-The IAM Policy Simulator provided by AWS (located at https://policysim.aws.amazon.com) allows you to test the effects of IAM policies before committing to production. It will let you know whether a specific user/group/role has access to execute a specific action in AWS.
+The IAM Policy Simulator provided by AWS (located at https://policysim.aws.amazon.com) allows you to test the effects of IAM policies before committing to production. It will let you know whether a specific user/group/role has access to execute a specific action in AWS depending on the contents of the policy document.
 
 # Best Practices
 * Activate MFA
