@@ -22,7 +22,15 @@ A stream's *total capacity* is the sum of all the capacities of its shards.
 ![](https://docs.aws.amazon.com/streams/latest/dev/images/architecture.png)
 
 # Kinesis Firehose
-No dealing with shards/consumers, Firehose sends stream data directly to destinations such as S3, Redshift, Elasticsearch, or Splunk. To deliver stream data to Redshift, the data must first be sent to S3. Firehose then issues an Amazon Redshift COPY command to load data from the S3 bucket to a Redshift cluster.
+No dealing with shards/consumers, Firehose sends stream data directly to destinations such as S3, Redshift, Elasticsearch, or Splunk.
+
+![](https://docs.aws.amazon.com/firehose/latest/dev/images/fh-flow-s3.png)
+
+To deliver stream data to Redshift, the data must first be sent to S3. Firehose then issues an Amazon Redshift COPY command to load data from the S3 bucket to a Redshift cluster.
+
+![](https://docs.aws.amazon.com/firehose/latest/dev/images/fh-flow-rs.png)
 
 # Kinesis Analytics
 Allows analysing stream data inside Kinesis using SQL-type queries, and store the results in S3, Redshift or ElasticSearch.
+
+![](https://docs.aws.amazon.com/kinesisanalytics/latest/dev/images/kinesis-app.png)
