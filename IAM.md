@@ -3,7 +3,7 @@ The IAM service provides centralised control of your AWS account. The key entiti
 
 IAM is universal - your configured entities will span across all regions.
 
-## Users
+# Users
 * Represents an identity that interacts with AWS
 * Can have the following types of access:
   * **Programmatic Access**: Access the AWS API, CLI, SDK, etc. using an *access key ID* & *secret access key*. **Best practice is to create separate key-pairs per developer with programmatic access.**
@@ -11,7 +11,7 @@ IAM is universal - your configured entities will span across all regions.
 * Multiple users can be placed in *Groups*
 * The root account is created when first setting up an AWS account. It has complete admin access. **Best practice is to delete the AWS root account access keys, use a dedicated IAM user with admin access instead**
 
-### AWS CLI
+## AWS CLI
 Users with programmatic access can use the AWS CLI to interact with AWS resources via the command line.
 
 For general use, the `aws configure` command is the fastest way to set up the AWS CLI.
@@ -23,7 +23,14 @@ Default region name [None]: us-west-2
 Default output format [None]: json
 ```
 
-## Roles
+By default, when calling an API via the CLI, the API uses a page size of 1000 when returning a response.
+E.g. when running `aws s3api list-objects my_bucket` on a bucket containg 2500 objects, the CLI makes 3 API calls to S3 (to get 3 * 1000 items), but returns all 2500 results in one go.
+
+Depending on the resource, the default 1000 page size may be too high and cause a 'Timed Out' error. To change the page size when calling the API, use the `--page-size` or `--max-items` option.
+* `--page-size`: Set the number of items per page. Set to a lower number to prevent 'Timed Out' errors, however the CLI will end up making more calls to the API.
+* `--max-items`: Set the max number of items to return to the CLI. Will not return all items.
+
+# Roles
 * Assigned to trusted entities and provides temporary access to AWS resources. Types of trusted entities:
   * AWS service e.g EC2, Lambda
   * Another AWS account belonging to you or 3rd party
@@ -32,16 +39,16 @@ Default output format [None]: json
 * Each role has a set of permissions/policies detailing what accesses they have
 * Roles are preferred over users with access keys
 
-### Instance Profiles
+## Instance Profiles
 An *instance profile* is a container for an IAM role that, when applied to an EC2 instance, will provide the role's policies on applications running within the EC2 instance. 
 
-## Policy Documents
+# Policy Documents
 * A document that defines permissions and access to resources
 * All access is denied by default unless specified otherwise
 * “Deny” rules take priority over “Allow” rules
 * Can be attached to *Users*, *Groups* and *Roles*
 
-### A Sample IAM Policy Document
+## A Sample IAM Policy Document
 
 ```json
 {
@@ -66,7 +73,7 @@ An *instance profile* is a container for an IAM role that, when applied to an EC
 }
 ```
 
-## Best Practices
+# Best Practices
 * Activate MFA
 * **Least Prviliege** - Give users the minimum amount of access required
 * **Use Groups** - apply IAM policies to groups instead of individual users.
