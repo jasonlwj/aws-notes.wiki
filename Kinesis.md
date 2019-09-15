@@ -21,6 +21,8 @@ A stream's *total capacity* is the sum of all the capacities of its shards.
 
 ![](https://docs.aws.amazon.com/streams/latest/dev/images/architecture.png)
 
+The *Kinesis Client Library* runs on each consumer instance and ensures that for each shard in the Kinesis stream, there is a record processor. Shards are distributed equally across all consumer instances e.g. for a Kinesis stream with 6 shards and 2 consumer instances, the KCL will create 3 record processors per consumer instance, each handling a separate shard. An Autoscaling group can be used to provision consumer instances based on instance CPU utilisation.
+
 # Kinesis Firehose
 No dealing with shards/consumers, Firehose sends stream data directly to destinations such as S3, Redshift, Elasticsearch, or Splunk.
 
