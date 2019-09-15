@@ -15,4 +15,14 @@ Kinesis offers multiple services for data streaming based on the use case:
 * **Kinesis Analytics** - Process and analyze streaming data using SQL or Java.
 
 # Kinesis Data Streams
+Kinesis streams consist of shards. Each shard supports up to 5 reads per second with a total data read rate of 2MB/s and up to 1000 writes per second with a total data write rate of 1MB/s. Data in shards get delivered to consumers (e.g. EC2, Lambda, ElasticMapReduce, etc.) for processing.
+
+A stream's *total capacity* is the sum of all the capacities of its shards.
+
 ![](https://docs.aws.amazon.com/streams/latest/dev/images/architecture.png)
+
+# Kinesis Firehose
+No dealing with shards/consumers, Firehose sends stream data directly to destinations such as S3, Redshift, Elasticsearch, or Splunk. To deliver stream data to Redshift, the data must first be sent to S3. Firehose then issues an Amazon Redshift COPY command to load data from the S3 bucket to a Redshift cluster.
+
+# Kinesis Analytics
+Allows analysing stream data inside Kinesis using SQL-type queries, and store the results in S3, Redshift or ElasticSearch.
