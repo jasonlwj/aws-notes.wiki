@@ -1,4 +1,4 @@
-# Lambda
+# Lambda Overview
 AWS Lambda is an event-driven serverless computing platform. It will run code provided by the user in response to events, and all the resources required when running a Lambda instance are automatically provisioned and managed by AWS. You can set an execution time to determine how long a function should run before timing out.
 
 AWS Lambda currently supports the following languages for its function code:
@@ -10,13 +10,13 @@ AWS Lambda currently supports the following languages for its function code:
 
 There is a limit of 1000 concurrent executions per second. Exceeding the limit will result in a 429 Status Code (TooManyRequestsException). Contact AWS support to raise the limit. *Reserved concurrency* guarantees a set number of concurrent executions are always available to a critical function.
 
-## Events
+# Events
 Events that can trigger a Lambda function include:
 * Uploading data to S3 or DynamoDB
 * API Gateway receiving a HTTP request or an API call via the AWS SDK
   * Entire backends can be built using Lambda, as a set of serverless functions interacting with each other
 
-## Version Control
+# Version Control
 Lambda allows publishing multiple versions of the same function. 
 * The latest version is referred to as `$latest`.
 * Once a version is published it is immutable.
@@ -25,9 +25,18 @@ Traffic can be split to different function versions (e.g. for Blue/Green testing
 
 If your application uses an alias to refer to $latest, make sure to update it when uploading the code as the alias will not automatically point to the new code.
 
-## Common Errors
-### Larger workloads are not being processed.
+# VPCs
+To enable a Lambda function to access resources inside a private VPC, you need to provide the VPC config to the function which include:
+* private subnet ID (recommended to select 2 subnets for high availability mode)
+* security group ID
+
+Also ensure that the Lambda function has a service execution role that allows the creation of ENIs.
+
+Lambda will use the VPC information to set up Elastic Network Interfaces (ENIs) using an IP from the private subnet CIDR range.
+
+# Common Errors
+## Larger workloads are not being processed.
 Increase the function's execution time.
 
-## Terminology
+# Terminology
 **Serverless**: You don't manually manage or provision servers to run your code. AWS does it for you. You get charged based on how much resources you use, not by pre-purchased units of capacity.
