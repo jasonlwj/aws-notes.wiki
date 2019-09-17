@@ -25,7 +25,7 @@ Traffic can be split to different function versions (e.g. for Blue/Green testing
 
 If your application uses an alias to refer to $latest, make sure to update it when uploading the code as the alias will not automatically point to the new code.
 
-# VPCs
+# Lambda and VPCs
 To enable a Lambda function to access resources inside a private VPC, you need to provide the VPC config to the function which include:
 * private subnet ID (recommended to select 2 subnets for high availability mode)
 * security group ID
