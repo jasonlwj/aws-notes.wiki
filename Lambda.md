@@ -8,7 +8,7 @@ AWS Lambda currently supports the following languages for its function code:
 * **Python**
 * **Go**
 
-There is a limit of 1000 concurrent executions per second. Contact AWS support to raise the limit. *Reserved concurrency* guarantees a set number of concurrent executions are always available to a critical function.
+There is a limit of 1000 concurrent executions per second. Exceeding the limit will result in a 429 Status Code (TooManyRequestsException). Contact AWS support to raise the limit. *Reserved concurrency* guarantees a set number of concurrent executions are always available to a critical function.
 
 ## Events
 Events that can trigger a Lambda function include:
