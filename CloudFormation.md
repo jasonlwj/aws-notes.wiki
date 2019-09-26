@@ -8,14 +8,14 @@ The main sections in a CloudFormation template:
 * Mappings - create custom mappings e.g. RegionMap for Region : AMI
 * Transforms - reference code located in S3 e.g. Lambda code or reusable snipets of CloudFormation code
 
+# Nested Stacks
+Allows you to re-use your CloudFormation code. Upload the template to S3 and it can be referenced in the Resources section in a CloudFormation template using the **Stack** resource type.
+
 # SAM (Serverless Application Model)
 Allows you to define and provision serverless applciations using CloudFormation.
 Uses the SAM CLI commands to package and deploy:
 * `samp package` - packages your application and uploads to S3
 * `sam deploy` - deploys your serverless app using CloudFormation
-
-# Nested Stacks
-Allows you to re-use your CloudFormation code. Upload the template to S3 and it can be referenced in the Resources section in a CloudFormation template using the **Stack** resource type.
 
 ## CodeDeploy Integration
 SAM comes built-in with CodeDeploy to ensure safe Lambda deployments. There are various deployment types to choose from: *Canary*, *Linear*, and *All-at-once*.
