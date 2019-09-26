@@ -20,6 +20,6 @@ Uses the SAM CLI commands to package and deploy:
 ## CodeDeploy Integration
 SAM comes built-in with CodeDeploy to ensure safe Lambda deployments. There are various deployment types to choose from: *Canary*, *Linear*, and *All-at-once*.
 
-* **Canary** - __Traffic is shifted in 2 increments__. Takes the form `CanaryXPercentYMinutes` i.e. Shift X% of the traffic in the first increment, before Y minutes when the remaining traffic is shifted in the second increment.
+* **Canary** - __Traffic is shifted in 2 increments__. Takes the form `CanaryXPercentYMinutes` i.e. Shift X% of the traffic **immediately**, then after Y minutes shift all the remaining traffic.
 * **Linear** - __Traffic is shifted in equal increments between intervals of equal duration__. Takes the form `LinearXPercentEveryYMinutes` i.e. shift X% of the traffic every Y minutes.
 * **All-at-once** - All traffic is shifted to the updated function version at once.
