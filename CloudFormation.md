@@ -17,7 +17,7 @@ Uses the SAM CLI commands to package and deploy:
 # Nested Stacks
 Allows you to re-use your CloudFormation code. Upload the template to S3 and it can be referenced in the Resources section in a CloudFormation template using the **Stack** resource type.
 
-# CodeDeploy Integration
+## CodeDeploy Integration
 SAM comes built-in with CodeDeploy to ensure safe Lambda deployments. There are various deployment types to choose from: *Canary*, *Linear*, and *All-at-once*.
 
 * **Canary** - _Traffic is shifted in 2 increments_. Takes the form `CanaryXPercentYMinutes` i.e. Shift X% of the traffic in the first increment, before Y minutes when the remaining traffic is shifted in the second increment.
