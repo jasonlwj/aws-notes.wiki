@@ -26,11 +26,20 @@ There is a limit of 1000 concurrent executions per second. Exceeding the limit w
 `$ aws lambda put-function-concurrency --function-name my-function --reserved-concurrent-executions 100`
 
 # Invoking Functions
-## Events
-Events that can trigger a Lambda function include:
-* Uploading data to S3 or DynamoDB
-* API Gateway receiving a HTTP request or an API call via the AWS SDK
-  * Entire backends can be built using Lambda, as a set of serverless functions interacting with each other
+Lambda functions can be directly invoked, synchronously or asynchronously, via the Lambda console, Lambda API, AWS SDK, and AWS CLI.
+
+Lambda also integrates with other AWS services to directly invoke functions. Triggers that can invoke functions include:
+
+* Certain resource lifecycle events
+* Uploading data to S3
+* API Gateway receiving a HTTP request
+* CloudWatch events that run on a timer
+
+Lambda can also be configured to read from a stream or queue to invoke a function. The following services are supported:
+
+* Kinesis
+* DynamoDB
+* SQS
 
 # Lambda Runtimes
 When a Lambda function is invoked, an *execution context* is launched based on configuration settings you provided (e.g. memory, execution time). The execution context is a temporary runtime environment for initialising external dependencies (e.g. DB connections, HTTP endpoints). This enables "warm-starts" after the initial "cold-start". Once a Lambda function completes, the service freezes the execution context in anticipation for subsequent function invocations. This has the following implications:
