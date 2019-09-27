@@ -49,6 +49,9 @@ When a Lambda function is invoked, an *execution context* is launched based on c
 * Incomplete processes initiated by a previous invocation will resume.
 
 # Monitoring
+## Using CloudWatch Logs
+AWS Lambda automatically monitors functions on your behalf, reporting metrics through Amazon CloudWatch. Logging statements in the function code will also be sent to CloudWatch Logs, under the log group `/aws/lambda/<function name>`.
+
 ## Using AWS X-Ray
 Lambda uses environment variables to communicate with the X-Ray daemon and configure the X-Ray SDK.
 
