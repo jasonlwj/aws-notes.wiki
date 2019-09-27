@@ -25,6 +25,14 @@ Traffic can be split to different function versions (e.g. for Blue/Green testing
 
 If your application uses an alias to refer to $latest, make sure to update it when uploading the code as the alias will not automatically point to the new code.
 
+# Monitoring
+## Using AWS X-Ray
+Lambda uses environment variables to communicate with the X-Ray daemon and configure the X-Ray SDK.
+
+* **_X_AMZN_TRACE_ID** - The tracing header, which includes the sampling decision, trace ID, and parent segment ID.
+* **AWS_XRAY_CONTEXT_MISSING** - The behaviour in the event that a tracing header is not available. Defaults to `LOG_ERROR`.
+* **AWS_XRAY_DAEMON_ADDRESS** - The X-Ray daemon's address in the format: `IP_ADDRESS:PORT`.
+
 # Lambda and VPCs
 To enable a Lambda function to access resources inside a private VPC, you need to provide the VPC config to the function which include:
 * private subnet ID (recommended to select 2 subnets for high availability mode)
@@ -37,6 +45,3 @@ Lambda will use the VPC information to set up Elastic Network Interfaces (ENIs) 
 # Common Errors
 ## Larger workloads are not being processed.
 Increase the function's execution time.
-
-# Terminology
-**Serverless**: You don't manually manage or provision servers to run your code. AWS does it for you. You get charged based on how much resources you use, not by pre-purchased units of capacity.
