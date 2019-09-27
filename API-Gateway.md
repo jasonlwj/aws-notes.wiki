@@ -14,7 +14,7 @@ A *stage* is a named reference for a version of a deployed API.
 ## API Caching
 When *API Caching* is enabled, API Gateway caches endpoint responses for a specified TTL period (default 3600s). When a request is made to the API, API Gateway responds by looking up the endpoint response from the cache instead of making a request to the endpoint.
 
-A client can invalidate an existing cache entry and reload it from the integration endpoint to receive the latest data, by having the `Cache-Control: max-age=0` header in the request. The client requires an IAM policy to allow the `execute-api:InvalidateCache` action on the API method.
+A client can invalidate an existing cache entry and reload it from the integration endpoint to receive the latest data, provided the client is authorized in IAM to do so. The client's request must contain the `Cache-Control: max-age=0` header.
 
 ## Throttling
 Default limits for API Gateway are 10,000 requests per second or 5000 concurrent requests across *all* APIs on an AWS account. Exceeding this limit results in a **429 Too Many Requests** error.
