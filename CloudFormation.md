@@ -12,7 +12,8 @@ The main sections in a CloudFormation template:
 Allows you to re-use your CloudFormation code. Upload the template to S3 and it can be referenced in the Resources section in a CloudFormation template using the **Stack** resource type.
 
 # SAM (Serverless Application Model)
-Allows you to define and provision serverless applciations using CloudFormation.
+Allows you to define and provision serverless applciations using CloudFormation. The AWS SAM CLI lets you locally build, test, and debug serverless applications that are defined by AWS SAM templates. The CLI provides a Lambda-like execution environment locally.
+
 Uses the SAM CLI commands to package and deploy:
 * `samp package` - packages your application and uploads to S3
 * `sam deploy` - deploys your serverless app using CloudFormation
