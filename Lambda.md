@@ -19,7 +19,7 @@ Traffic can be split to different function versions (e.g. for Blue/Green testing
 If your application uses an alias to refer to $latest, make sure to update it when uploading the code as the alias will not automatically point to the new code.
 
 ## Reserved Concurrency
-There is a limit of 1000 concurrent executions per second. Exceeding the limit will result in a 429 Status Code (TooManyRequestsException). Contact AWS support to raise the limit. 
+AWS dynamically scales function execution in response to increased traffic, up to the concurrency limit. Default is 1000 concurrent executions per second within a region. Exceeding the limit returns a `429 TooManyRequestsException` error. **You can contact AWS support to raise the limit.**
 
 *Reserved concurrency* guarantees a set number of concurrent executions are always available to a critical function. To configure reserved concurrency on a function, use the `put-function-concurrency` command.
 
@@ -80,7 +80,7 @@ To enable a Lambda function to access resources inside a private VPC, you need t
 
 Also ensure that the Lambda function has a service execution role that allows the creation of ENIs.
 
-Lambda will use the VPC information to set up Elastic Network Interfaces (ENIs) using an IP from the private subnet CIDR range.
+Lambda will use the VPC information to set up Elastic Network Interfaces (ENIs) using an IP from the **private** subnet CIDR range. Therefore, if your Lambda function requires Internet access, configure a NAT instance or use the VPC NAT gateway.
 
 # Common Errors
 ## Larger workloads are not being processed.
