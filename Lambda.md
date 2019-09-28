@@ -38,12 +38,12 @@ Lambda also integrates with other AWS services to directly invoke functions. Tri
 ## Synchronous Invocation
 With *synchronous invocation*. you wait for the function to process the event and return a response. This is the default invocation mode when running the `invoke` command.
 
-`$ aws lambda invoke --function-name my-function --payload '{ "key": "value" }' response.json`
+```$ aws lambda invoke --function-name my-function --payload '{ "key": "value" }' response.json```
 
 ## Asynchronous Invocation
 With *asynchronous invocation*, Lambda queues the event for processing and returns a response immediately with only the statuscode. To invoke a function asynchronously, use the `--invocation-type Event` option when running the `invoke` command.
 
-`$ aws lambda invoke --function-name my-function  --invocation-type Event --payload '{ "key": "value" }' response.json`
+```$ aws lambda invoke --function-name my-function  --invocation-type Event --payload '{ "key": "value" }' response.json```
 
 Lambda handles retries and can send failed events to a dead-letter queue.
 
