@@ -3,20 +3,20 @@ Elastic Beanstalk is a service for deploying and scaling web applications, and h
 
 **Languages Supported**: Java, PHP, Python, Ruby, Go, Docker, .NET, Node.js
 
-## Concepts
-### Application
+# Concepts
+## Application
 An *application* is a collection of *environments*, *versions* and *environment configurations*.
 
-### Application Version
+## Application Version
 An *application version* is a labeled iteration of deployable code for a web application (stored in S3).
 
-### Environment
+## Environment
 An *environment* is a collection of AWS resources running an application version e.g. EC2 instances with Auto-Scaling behind an ELB. Each environment runs only one application version at a time.
 
-### Environment Configuration
+## Environment Configuration
 An *environment configuration* is a collection of parameters and settings that define how an environment behaves.
 
-## Using Elastic Beanstalk
+# Using Elastic Beanstalk
 1. Create an application
 2. Upload an application version source bundle (e.g. a Java .war file)
 3. Elastic Beanstalk automatically launches an environment to run the uploaded application version
@@ -24,8 +24,8 @@ An *environment configuration* is a collection of parameters and settings that d
 
 ![](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/images/clearbox-flow-00.png)
 
-## Environment Configuration
-### Adding an RDS instance
+# Environment Configuration
+## Adding an RDS instance
 There are 2 options for adding an RDS instances to an Elastic Beanstalk environment:
 * Launch within Elastic Beanstalk
   * The RDS instances lives and dies (terminates) with the environment.
@@ -35,20 +35,23 @@ There are 2 options for adding an RDS instances to an Elastic Beanstalk environm
   * Launch the RDS instance independently then connect to the environment. Additional configuration steps required - security group & connection info.
   * Suitable for production environments.
 
-## Deployments
+## Worker Environments
+You can offload long-running tasks to a dedicated *worker environment* to ensure the application stays responsive under load. Each instance runs a daemon process that reads from an SQS queue managed by Elastic Beanstalk. When the daemon pulls an item from the queue, the queue sends a POST request locally to `http://localhost/` on port 80. The application running on the worker instance will then asynchronously process the long-running task.
+
+# Deployments
 Elastic Beanstalk supports the several options for processing deployments.
 
-### All at once
+## All at once
 Deploy the new version to all instances simultaneously. All instances in the environment are out of services during deployment.
 
-### Rolling
+## Rolling
 Deploy the new version in batches (of instances). Each batch is taken out of service during deployment, while the remaining batches stay online. Reduced capacity during deployment as there are less instances running at once.
 
-### Rolling with additional batch
+## Rolling with additional batch
 Deploy the new version in batches, but first launch a new batch of instances to ensure full capacity during deployment.
 
-### Immutable
+## Immutable
 Deploy the new version to a fresh group of instances. Maintains full capacity, preferred option for mission critical production systems.
 
-## Advanced Configuration
+# Advanced Configuration
 You can add Elastic Beanstalk configuration files to a web application's source code to customise the AWS resources that it contains. Configuration files are `YAML`/`JSON`-formatted with a `.config` extension, placed in `/.ebextensions` located in the top level directory of the application source code bundle.
