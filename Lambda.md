@@ -36,7 +36,7 @@ Lambda also integrates with other AWS services to directly invoke functions. Tri
 * CloudWatch events that run on a timer
 
 ## Synchronous Invocation
-With *synchronous invocation*. you wait for the function to process the event and return a response. This is the default invocation mode when running the `invoke` command.
+With *synchronous invocation*, you wait for the function to process the event and return a response. This is the default invocation mode when running the `invoke` command.
 
 ```$ aws lambda invoke --function-name my-function --payload '{ "key": "value" }' response.json```
 
