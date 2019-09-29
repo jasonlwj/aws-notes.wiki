@@ -23,10 +23,13 @@ DynamoDB supports both the document and key-value pair models. Supported data ty
 `Scan` examines every item in a table. Additional filters can then be applied to refine the results. Less efficient than query operations.
 
 ## Expressions
-### ProjectionExpression
-By default, retrieving items from a table returns all data attributes. Use the `ProjectionExpression` parameter to control which attributes to retrieve.
+### Projection Expressions
+By default, retrieving items from a table returns all data attributes. Use the `ProjectionExpression` parameter to control which attributes to retrieve. Kinda like a `SELECT` clause in SQL.
 
 `aws dynamodb get-item --table-name ProductCatalog --key '{"Id":{"N":"1"}}' --projection-expression "Description, RelatedItems[0], ProductReviews.FiveStar"`
+
+### Condition Expressions
+For determining which items should be modified for data manipulation operations such as `PutItem`, `UpdateItem`, and `DeleteItem` calls.
 
 ## Managing Throughput
 DynamoDB *Provisioned Throughput* is measured in Capacity Units. A write capacity unit represents one write per second, for an item up to 1 KB in size. A read capacity unit represents one strongly consistent read per second, or two eventually consistent reads per second, for an item up to 4 KB in size.
