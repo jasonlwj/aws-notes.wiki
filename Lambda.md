@@ -18,6 +18,17 @@ Traffic can be split to different function versions (e.g. for Blue/Green testing
 
 If your application uses an alias to refer to $latest, make sure to update it when uploading the code as the alias will not automatically point to the new code.
 
+### Traffic Shifting Using Aliases
+You can configure an alias to shift traffic between 2 function versions based on percentage weights in the `CreateAlias` or `UpdateAlias` operations, by using the `routing-config` parameter.
+
+The following example points 98% of invocation traffic to version 1 of a Lambda function, with the remaining 2% pointing to version 2.
+
+`aws lambda create-alias --name MyAlias --function-name MyFunction --function-version 1 --routing-config AdditionalVersionWeights={"2"=0.02}`
+
+To route all traffic to version 2, change the `function-version` value to point to version 2, and also reset the `routing-config` value.
+
+`aws lambda update-alias --name MyAlias --function-name MyFunction --function-version 2 --routing-config AdditionalVersionWeights={}`
+
 ## Reserved Concurrency
 AWS dynamically scales function execution in response to increased traffic, up to the concurrency limit. Default is 1000 concurrent executions per second within a region. Exceeding the limit returns a `429 TooManyRequestsException` error. **You can contact AWS support to raise the limit.**
 
