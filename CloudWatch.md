@@ -1,0 +1,21 @@
+# CloudWatch Overview
+Amazon CloudWatch monitors your AWS resources and applications you run on AWS. With CloudWatch, you gain system-wide visibility into resource utilization, application performance, and operational health. AWS services publish metrics to CloudWatch, but you can also put custom metrics into the repository. 
+
+![](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/images/CW-Overview.png)
+
+The CloudWatch console aggregates metrics and displays statistics in a graphical format. CloudWatch also supports creating *alarms* which detect when a threshold is breached, and send out *notifications* to automatically make changes to your monitored AWS resources.
+
+# Concepts
+## Namespaces
+A *namespace* is an isolated container for CloudWatch metrics, typically used for distinguishing different applications' metrics so as to not mistakenly aggregate them together. AWS' own namespaces typically follow the naming convention of `AWS/service` e.g. EC2 pubslishes metrics to the `AWS/EC2` namespace.
+
+## Metrics
+*Metrics* represent a time-ordered set of datapoints that are published to CloudWatch. Custom metrics are supported, on top of the default metrics that get published automatically by AWS services.
+
+## Alarms
+An *alarm* watches a single metric over a time period, and performs specified actions based on the value of the metric relative to a threshold. When creating an alarm, select a period greater than or equal to the frequency of the metric to be monitored.
+
+# Using Metrics
+By default, several services provide free metrics for resources (e.g. EC2 instances, EBS volumes). You can also enable detailed monitoring, or publish your own application metrics. **Metric data is kept for 15 months.**
+
+## Publishing Custom Metrics
