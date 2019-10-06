@@ -5,6 +5,12 @@ A Fully-managed service for creating and maintaining REST and WebSocket APIs. AP
 API endpoints can be cached to accommodate for frequent similar requests.
 
 # Creating a REST API
+## Set up REST API Methods
+An API method embodies a *method request* and a *method response*. For input, you choose the method request parameters and applicable payload. For output, you determine the method response status code, headers, and applicable body to map the backend response data into.
+
+## Set up REST API Integrations
+
+
 ## Importing APIs
 The **API Gateway Import** feature can import an API from an external Swagger v2.0 definiton file. This can be done via the AWS Console or through a HTTP request; a POST request with the Swagger definition in the payload will create a new API, and a PUT request will update an existing API.
 
