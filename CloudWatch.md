@@ -19,7 +19,11 @@ An *alarm* watches a single metric over a time period, and performs specified ac
 By default, several services provide free metrics for resources (e.g. EC2 instances, EBS volumes). You can also enable detailed monitoring, or publish your own application metrics. **Metric data is kept for 15 months.**
 
 ## Publishing Custom Metrics
-Publish your own metrics via the AWS CLI or API, by calling `PutMetricData`. CloudWatch stores data about a metric as a series of data points. Each data point has an associated time stamp. You can even publish an aggregated set of data points called a statistic set.
+Publish your own metrics via the AWS CLI or API, by calling `PutMetricData`. 
+
+`aws cloudwatch put-metric-data --namespace "Usage Metrics" --metric-data file://metric.json`
+
+CloudWatch stores data about a metric as a series of data points. Each data point has an associated time stamp. You can even publish an aggregated set of data points called a statistic set.
 
 ### High-Resolution Metrics
 Each metric is either:
