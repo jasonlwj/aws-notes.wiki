@@ -14,6 +14,8 @@ Lambda allows publishing multiple versions of the same function.
 * The latest version is referred to as `$latest`.
 * Once a version is published it is immutable.
 
+![](https://udemy-images.s3.amazonaws.com/redactor/raw/2019-02-04_04-08-17-2af9e1dbd8f4b24dd1eeb3a57e80ef08.png)
+
 Traffic can be split to different function versions (e.g. for Blue/Green testing). Traffic cannot be split to `$latest` directly, instead create an alias that points to $latest and split traffic to there.
 
 If your application uses an alias to refer to $latest, make sure to update it when uploading the code as the alias will not automatically point to the new code.
