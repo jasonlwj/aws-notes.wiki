@@ -33,3 +33,8 @@ Creates exact copies of your prod DB in another AZ via synchronous replication. 
 Encryption at rest is supported for all RDB types and if enabled on the RDS instance, will apply to all stored data and backups. 
 
 *Encryption can't be toggled on an already existing DB instance. Workaround is to take a snapshot, make a copy of the snapshot (creates new RDS instance) and from there encryption can be enabled.*
+
+# Monitoring
+## Database Log Files
+### MySQL Log Files
+You can monitor the *MySQL error log*, *slow query log*, and the *general log*. The MySQL error log is by default written to the `mysql-error.log` file. The other logs are configured via the DB parameter group.
