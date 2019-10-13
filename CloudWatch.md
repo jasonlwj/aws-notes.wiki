@@ -21,6 +21,8 @@ When you create an alarm, you specify three settings to enable CloudWatch to eva
 * **Evaluation Period** - the number of the most recent periods to evaluate when determining alarm state.
 * **Datapoints to Alarm** - the number of data points within the evaluation period that must be breaching to cause the alarm to go to the `ALARM` state.
 
+![](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/images/alarm_graph.png)
+
 # Using Metrics
 By default, several services provide free metrics for resources (e.g. EC2 instances, EBS volumes). You can also enable detailed monitoring, or publish your own application metrics. **Metric data is kept for 15 months.**
 
