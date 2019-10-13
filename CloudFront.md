@@ -21,3 +21,16 @@ Whenever there is new content on a CloudFront distribution, the first user reque
 ## Distribution Settings
 * **Restrict User Access**: Require signed URLs or cookies to access cached content e.g. when distributing paid content.
 
+# Lambda@Edge
+Lambda@Edge is an extension of AWS Lambda, and lets you execute functions that customize the content that CloudFront delivers. When you associate a CloudFront distribution with a Lambda@Edge function, CloudFront intercepts requests and responses at CloudFront edge locations. You can execute Lambda functions when the following CloudFront events occur:
+
+* When CloudFront receives a request from a viewer (viewer request)
+* Before CloudFront forwards a request to the origin (origin request)
+* When CloudFront receives a response from the origin (origin response)
+* Before CloudFront returns the response to the viewer (viewer response)
+
+Lambda@Edge use cases include:
+
+* A Lambda function can inspect cookies and rewrite URLs so that users see different versions of a site for A/B testing.
+* CloudFront can return different objects to viewers based on the device they're using by checking the `User-Agent` header.
+* A function can inspect headers or authorization tokens, and insert a header to control access to your content before CloudFront forwards the request to your origin.
