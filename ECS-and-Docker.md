@@ -35,6 +35,14 @@ Example of a task definition containing a single container that runs an NGINX we
 A *task* is an instantiation of a task definition within a cluster. 
 ![](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/images/overview-service-fargate.png)
 
+A *task placement strategy* is an algorithm for selecting instances for task placement or tasks for termination. Task placement strategies can be specified when either running a task or creating a new service.
+
+Amazon ECS supports the following task placement strategies:
+
+* binpack - Place tasks based on the least available amount of CPU or memory. This minimizes the number of instances in use.
+* random - Place tasks randomly.
+* spread - Place tasks evenly based on the specified value. Accepted values are attribute key-value pairs, instanceId, or host. 
+
 ## Clusters
 A cluster is a **logical** grouping of resources. ECS downloads your container images from a specified registry, and runs those images within your cluster. The Amazon ECS *container agent* runs on each infrastructure resource within a cluster. It sends information about the resource's current running tasks and resource utilization to ECS, and starts and stops tasks whenever it receives a request from ECS.
 
