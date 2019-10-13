@@ -16,7 +16,9 @@ The **API Gateway Import** feature can import an API from an external Swagger v2
 
 # Deploying a REST API
 ## Stages
-A *stage* is a named reference for a version of a deployed API. 
+A *stage* is a named reference for a version of a deployed API.
+
+Stages can have *stage variables*, wgucg are name-value pairs that you can define as configuration attributes associated with a deployment stage of a REST API. They act like environment variables and can be used in your API setup and mapping templates. 
 
 ## API Caching
 When *API Caching* is enabled, API Gateway caches endpoint responses for a specified TTL period (default 3600s). When a request is made to the API, API Gateway responds by looking up the endpoint response from the cache instead of making a request to the endpoint.
