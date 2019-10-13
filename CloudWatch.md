@@ -15,6 +15,12 @@ A *namespace* is an isolated container for CloudWatch metrics, typically used fo
 ## Alarms
 An *alarm* watches a single metric over a time period, and performs specified actions based on the value of the metric relative to a threshold. When creating an alarm, select a period greater than or equal to the frequency of the metric to be monitored.
 
+When you create an alarm, you specify three settings to enable CloudWatch to evaluate when to change the alarm state:
+
+* **Period** - the length of time to evaluate the metric or expression to create each individual data point for an alarm.
+* **Evaluation Period** - the number of the most recent periods to evaluate when determining alarm state.
+* **Datapoints to Alarm** - the number of data points within the evaluation period that must be breaching to cause the alarm to go to the ALARM state.
+
 # Using Metrics
 By default, several services provide free metrics for resources (e.g. EC2 instances, EBS volumes). You can also enable detailed monitoring, or publish your own application metrics. **Metric data is kept for 15 months.**
 
