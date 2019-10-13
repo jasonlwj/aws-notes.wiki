@@ -8,7 +8,7 @@ API endpoints can be cached to accommodate for frequent similar requests.
 ## Set up REST API Methods
 An API method embodies a *method request* and a *method response*. For input, you choose the method request parameters and applicable payload. For output, you determine the method response status code, headers, and applicable body to map the backend response data into.
 
-## Set up REST API Integrations
+## Gateway Responses
 
 
 ## Importing APIs
