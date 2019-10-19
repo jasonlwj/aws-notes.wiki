@@ -15,9 +15,11 @@ Install the X-Ray daemon on your EC2 instance or on-prem server.
 Enable the X-Ray daemon by including the `xray-daemon.config` configuration file in the `.ebextensions` directory of your source code.
 
 .ebextensions/xray-daemon.config:
-`option_settings:
+```
+option_settings:
   aws:elasticbeanstalk:xray:
-    XRayEnabled: true`
+    XRayEnabled: true
+```
 
 ## Elastic Container Service
 Install the X-Ray daemon in its own Docker container on your ECS cluster alongside your app.
