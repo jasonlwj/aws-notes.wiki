@@ -7,7 +7,7 @@
   * [[Auto Scaling]]: Capacity scaling (adding and removing servers based on load)
   * [[EBS]]: Network-attached disks
 * [[S3]]: Storage of files
-* [[Route 53]]: DNS and domain registration
+* [[Route53]]: DNS and domain registration
 * [[VPC]]: Virtual networking, network security, and co-location; you automatically use
 * [[CloudFront]]: CDN for hosting content
 * [[CloudWatch]]: Alerts, paging, monitoring
