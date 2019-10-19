@@ -11,6 +11,13 @@ AWS X-Ray requires both the AWS X-Ray SDK and the X-Ray Daemon installed on your
 ## On-Prem & EC2 Instances
 Install the X-Ray daemon on your EC2 instance or on-prem server.
 
+On an EC2 instance, use a user data script to automatically run the X-Ray daemon upon launching the instance:
+```
+#!/bin/bash
+curl https://s3.dualstack.us-east-2.amazonaws.com/aws-xray-assets.us-east-2/xray-daemon/aws-xray-daemon-3.x.rpm -o /home/ec2-user/xray.rpm
+yum install -y /home/ec2-user/xray.rpm
+```
+
 ## Elastic Beanstalk
 Enable the X-Ray daemon by including the `xray-daemon.config` configuration file in the `.ebextensions` directory of your source code.
 
