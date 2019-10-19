@@ -1,7 +1,7 @@
 # AWS Notes
 ## Directory
 ### Core Infrastructure
-* [[IAM]]: User accounts and identities (you need to think about accounts early on!)
+* [[IAM]]: User accounts and identities
 * [[EC2]]: Virtual servers and associated components, including:
   * [[Load Balancers|ELB]]: CLBs and ALBs
   * [[Auto Scaling]]: Capacity scaling (adding and removing servers based on load)
