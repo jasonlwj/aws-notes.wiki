@@ -36,7 +36,23 @@ There are 2 options for adding an RDS instances to an Elastic Beanstalk environm
   * Suitable for production environments.
 
 ## Worker Environments
-You can offload long-running tasks to a dedicated *worker environment* to ensure the application stays responsive under load. Each instance runs a daemon process that reads from an SQS queue managed by Elastic Beanstalk. When the daemon pulls an item from the queue, the queue sends a POST request locally to `http://localhost/` on port 80. The application running on the worker instance will then asynchronously process the long-running task.
+You can offload long-running tasks to a dedicated *worker environment* to ensure the application stays responsive under load. Each instance runs a daemon process that reads from an SQS queue managed by Elastic Beanstalk. The daemon is responsible for pulling requests from an Amazon SQS queue and then sending the data to the web application running in the worker environment tier that will process those messages. If you have multiple instances in your worker environment tier, each instance has its own daemon, but they all read from the same Amazon SQS queue. The application running on the worker instance will then asynchronously process the long-running task.
+
+![](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/images/aeb-architecture_worker.png)
+
+You can define periodic tasks in a file named cron.yaml in your source bundle to add jobs to your worker environment's queue automatically at a regular interval.
+
+**Example cron.yaml**
+```
+version: 1
+cron:
+ - name: "backup-job"
+   url: "/backup"
+   schedule: "0 */12 * * *"
+ - name: "audit"
+   url: "/audit"
+   schedule: "0 23 * * *"
+```
 
 # Deployments
 Elastic Beanstalk supports the several options for processing deployments.
