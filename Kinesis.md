@@ -19,6 +19,8 @@ Kinesis streams consist of shards. Each shard supports up to 5 reads per second 
 
 A stream's *total capacity* is the sum of all the capacities of its shards.
 
+A Kinesis data stream stores records from 24 hours by default, up to 168 hours. You can increase the retention period up to 168 hours using the `IncreaseStreamRetentionPeriod` operation. You can decrease the retention period down to a minimum of 24 hours using the `DecreaseStreamRetentionPeriod` operation.
+
 ![](https://docs.aws.amazon.com/streams/latest/dev/images/architecture.png)
 
 The *Kinesis Client Library* runs on each consumer instance and ensures that for each shard in the Kinesis stream, there is a record processor. Shards are distributed equally across all consumer instances e.g. for a Kinesis stream with 6 shards and 2 consumer instances, the KCL will create 3 record processors per consumer instance, each handling a separate shard. An Autoscaling group can be used to provision consumer instances based on instance CPU utilisation.
