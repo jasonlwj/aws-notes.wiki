@@ -38,6 +38,8 @@ AWS dynamically scales function execution in response to increased traffic, up t
 
 `$ aws lambda put-function-concurrency --function-name my-function --reserved-concurrent-executions 100`
 
+Take note that AWS Lambda will keep the unreserved concurrency pool at a **minimum of 100** so that functions without specific limits can still process requests. Hence, your maximum total concurrent execution limits across all functions is 900.
+
 # Invoking Functions
 Lambda functions can be directly invoked, *synchronously* or *asynchronously*, via the Lambda console, Lambda API, AWS SDK, and AWS CLI.
 
