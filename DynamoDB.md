@@ -95,6 +95,8 @@ When an item in the table is modified, `StreamViewType` determines what informat
 
 ![](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/images/streams-endpoints.png)
 
+Using the Amazon Kinesis Adapter is the recommended way to consume streams from Amazon DynamoDB. You can write applications for Kinesis Data Streams using the Kinesis Client Library (KCL). The KCL simplifies coding by providing useful abstractions above the low-level Kinesis Data Streams API. In both services, data streams are composed of shards, which are containers for stream records. Both services' APIs contain `ListStreams`, `DescribeStream`, `GetShards`, and `GetShardIterator` operations.
+
 # Access
 Access to DynamoDB is controlled using IAM policies. Fine-grained access can be provisioned in the "Condition" parameter, e.g. for comparing with the partition key, use `dynamodb:LeadingKeys`. Can be used for providing access only to records where the partition key matches with a user id, for example.
 
