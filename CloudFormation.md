@@ -16,7 +16,7 @@ Allows you to re-use your CloudFormation code. Upload the template to S3 and it 
 ## AWS::Lambda::Function
 Creates a Lambda function. Requires a *deployment package* (contains the function code) and an *execution role* (grants the function permission to use AWS services).
 
-Under the`AWS::Lambda::Function` resource, there is a `Code` property which contains the deployment package for a Lambda function. For all runtimes, this can be specified as the location of an object in S3 (as a .zip file). For Node.js and Python functions, you can specify the function code inline in the template (limit 4096 characters).
+Under the`AWS::Lambda::Function` resource, there is a `Code` property which contains the deployment package for a Lambda function. For all runtimes, this can be specified as the location of an object in S3 (as a .zip file). For Node.js and Python functions, you can specify the function code inline in the template under the `Code.Zipfile` property (limit 4096 characters).
 
 ![](https://udemy-images.s3.amazonaws.com/redactor/raw/2019-06-16_13-40-22-da5b60140125634d546815752f88b63c.png)
 
