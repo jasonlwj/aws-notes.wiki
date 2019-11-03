@@ -28,6 +28,9 @@ A *segment document* conveys information about a segment to X-Ray. A segment doc
 
 X-Ray compiles and processes segment documents to generate queryable trace summaries and full traces that you can access by using the `GetTraceSummaries` and `BatchGetTraces` APIs, respectively.
 
+# X-Ray Daemon
+The AWS X-Ray daemon is a software application that listens for traffic on UDP port 2000, gathers raw segment data, and relays it to the AWS X-Ray API.
+
 # Configuration
 AWS X-Ray requires both the AWS X-Ray SDK and the X-Ray Daemon installed on your systems. The X-Ray SDK sends data (e.g. data about incoming and outgoing HTTP requests made to a Java application) to the X-Ray daemon which buffers segments in a queue and uploads them to X-Ray in batches.
 
@@ -52,4 +55,4 @@ option_settings:
 ```
 
 ## Elastic Container Service
-Install the X-Ray daemon in its own Docker container on your ECS cluster alongside your app.
+Install the X-Ray daemon in its own Docker container on your ECS cluster alongside your app. Configure the port mappings and network mode settings in your task definition file to allow traffic on UDP port 2000.
