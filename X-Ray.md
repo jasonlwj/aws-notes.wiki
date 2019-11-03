@@ -31,7 +31,7 @@ X-Ray compiles and processes segment documents to generate queryable trace summa
 # X-Ray Daemon
 The AWS X-Ray daemon is a software application that listens for traffic on UDP port 2000, gathers raw segment data, and relays it to the AWS X-Ray API.
 
-# Configuration
+## Configuration
 AWS X-Ray requires both the AWS X-Ray SDK and the X-Ray Daemon installed on your systems. The X-Ray SDK sends data (e.g. data about incoming and outgoing HTTP requests made to a Java application) to the X-Ray daemon which buffers segments in a queue and uploads them to X-Ray in batches.
 
 ## On-Prem & EC2 Instances
