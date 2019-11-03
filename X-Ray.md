@@ -5,6 +5,29 @@ AWS X-Ray provides an end-to-end visual map of the flow of requests within serve
 
 AWS X-Ray integrates with many AWS serverless services like DynamoDB, Lambda, API Gateway, etc. You can also instrument your own applications (running on EC2, Elastic Beanstalk environments, on-prem systems and EC2) to send data to X-Ray.
 
+# Concepts
+AWS X-Ray receives data from services as *segments*. X-Ray then groups segments that have a common request into *traces*. X-Ray processes the traces to generate a *service graph* that provides a visual representation of your application.
+
+## Segments
+A *segment* is a JSON representation of a request that your application serves. A trace segment records information about the original request, information about the work that your application does locally, and subsegments with information about downstream calls that your application makes to AWS resources, HTTP APIs, and SQL databases. 
+
+![](https://docs.aws.amazon.com/xray/latest/devguide/images/scorekeep-PUTrules-segment-overview.png)
+
+## Subsegments
+Subsegments provide more granular timing information and details about downstream calls that your application made to fulfill the original request. 
+
+![](https://docs.aws.amazon.com/xray/latest/devguide/images/scorekeep-PUTrules-timeline-subsegments.png)
+
+For services that don't send their own segments, like Amazon DynamoDB, X-Ray uses subsegments to generate inferred segments and downstream nodes on the service map. This lets you see all of your downstream dependencies, even if they don't support tracing, or are external.
+
+# X-Ray API
+The X-Ray API provides access to all X-Ray functionality through the AWS SDK, AWS Command Line Interface, or directly over HTTPS.
+
+## Segment Documents
+A *segment document* conveys information about a segment to X-Ray. A segment document can be up to 64 kB and contain a whole segment with subsegments, a fragment of a segment that indicates that a request is in progress, or a single subsegment that is sent separately. You can send segment documents directly to X-Ray by using the `PutTraceSegments` API.
+
+X-Ray compiles and processes segment documents to generate queryable trace summaries and full traces that you can access by using the `GetTraceSummaries` and `BatchGetTraces` APIs, respectively.
+
 # Configuration
 AWS X-Ray requires both the AWS X-Ray SDK and the X-Ray Daemon installed on your systems. The X-Ray SDK sends data (e.g. data about incoming and outgoing HTTP requests made to a Java application) to the X-Ray daemon which buffers segments in a queue and uploads them to X-Ray in batches.
 
