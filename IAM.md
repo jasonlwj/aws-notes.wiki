@@ -60,8 +60,8 @@ To request temporary security credentials, you can call the AWS STS API via one 
 * **AWS CLI**
 * **AWS Tools for Windows PowerShell**
 
-The AWS STS API operations create a new session with temporary security credentials that consist of an access key (an access key ID and a secret key) and a session token.
-
+The AWS STS API provides methods for 
+You assume an IAM role by calling the AWS Security Token Service (STS) AssumeRole APIs (in other words, AssumeRole, AssumeRoleWithWebIdentity, and AssumeRoleWithSAML). These APIs return a set of temporary security credentials that applications can then use to sign requests to AWS service APIs.
 
 
 # Access Management
