@@ -1,6 +1,6 @@
 # Continuous Integration & Continuous Delivery/Deployment with AWS
 
-*Continuous Integration* is about integrating/merging code changes frequently (at least once per day).
+*Continuous Integration* is about integrating/merging code changes frequently (at least once per day). This page serves as an all-in-one reference for all the services provided by AWS that facilitate a CI/CD workflow.
 
 *Continous Delivery* is about automating the **build**, **test**, and **deployment** functions.
 
@@ -52,7 +52,7 @@ hooks:
   - AfterAllowTraffic: "FunctionToValidateAfterTrafficShift"
 ```
 
-#### EC2 & On 
+#### EC2 & On-Prem
 **For EC2 / On-Prem systems**, appspec.yml must be placed in the root directory of your revision. It can be written in YAML only and contains the following fields:
 * `version`: Reserved for future use. Currently the only allowed value is `0.0`.
 * `os`: The OS version you are using e.g. `linux`, `windows`
@@ -84,6 +84,9 @@ hooks:
     - location: Scripts/RunResourceTests.sh
       timeout: 180
 ```
+
+### CodeDeploy Agent
+The CodeDeploy agent is a software package that, when installed and configured on an instance, makes it possible for that instance to be used in CodeDeploy deployments. The CodeDeploy agent communicates outbound using **HTTPS over port 443**. [GitHub Repo.](https://github.com/aws/aws-codedeploy-agent)
 
 ## AWS CodePipeline
 CI/CD workflow tool allowing you to model and configure the different stages of a software release process. Can be configured to automatically trigger your pipeline as soon as a change is detected in the source code repo.
