@@ -87,3 +87,5 @@ hooks:
 
 ## AWS CodePipeline
 CI/CD workflow tool allowing you to model and configure the different stages of a software release process. Can be configured to automatically trigger your pipeline as soon as a change is detected in the source code repo.
+
+![](https://d1.awsstatic.com/Projects/CICD%20Pipeline/setup-cicd-pipeline2.5cefde1406fa6787d9d3c38ae6ba3a53e8df3be8.png)
