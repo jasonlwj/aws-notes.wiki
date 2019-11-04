@@ -9,6 +9,9 @@ AWS Lambda currently supports the following languages for its function code:
 * **Go**
 
 # Managing Functions
+##
+In the AWS Lambda resource model, you choose the amount of memory you want for your function, and are allocated proportional CPU power and other resources. 
+
 ## Version Control
 Lambda allows publishing multiple versions of the same function. 
 * The latest version is referred to as `$latest`.
