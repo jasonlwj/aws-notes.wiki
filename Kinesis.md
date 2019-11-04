@@ -19,7 +19,7 @@ Kinesis streams consist of shards. Each shard supports up to 5 reads per second 
 
 A stream's *total capacity* is the sum of all the capacities of its shards.
 
-A Kinesis data stream stores records from 24 hours by default, up to 168 hours. You can increase the retention period up to 168 hours using the `IncreaseStreamRetentionPeriod` operation. You can decrease the retention period down to a minimum of 24 hours using the `DecreaseStreamRetentionPeriod` operation.
+A Kinesis data stream stores records from 24 hours by default. `IncreaseStreamRetentionPeriod` increases the retention period (maximum 168h). `DecreaseStreamRetentionPeriod` decreases the retention period (minimum 24h).
 
 ![](https://docs.aws.amazon.com/streams/latest/dev/images/architecture.png)
 
