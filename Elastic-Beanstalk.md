@@ -71,3 +71,17 @@ Deploy the new version to a fresh group of instances. Maintains full capacity, p
 
 # Advanced Configuration
 You can add Elastic Beanstalk configuration files to a web application's source code to customise the AWS resources that it contains. Configuration files are `YAML`/`JSON`-formatted with a `.config` extension, placed in `/.ebextensions` located in the top level directory of the application source code bundle.
+
+# The Elastic Beanstalk CLI
+Provides a simple CLI for interacting with EB environments. All commands start with the `eb` prefix.
+
+Basic commands:
+* `eb create`
+* `eb status`
+* `eb health`
+* `eb events`
+* `eb logs`
+* `eb open`
+* `eb deploy`
+* `eb config`
+* `eb terminate`
