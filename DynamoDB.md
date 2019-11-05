@@ -26,10 +26,35 @@ DynamoDB supports both the document and key-value pair models. Supported data ty
 ### Projection Expressions
 By default, retrieving items from a table returns all data attributes. Use the `ProjectionExpression` parameter to control which attributes to retrieve. Kinda like a `SELECT` clause in SQL.
 
-`aws dynamodb get-item --table-name ProductCatalog --key '{"Id":{"N":"1"}}' --projection-expression "Description, RelatedItems[0], ProductReviews.FiveStar"`
+```
+aws dynamodb get-item 
+    --table-name ProductCatalog 
+    --key '{"Id":{"N":"1"}}' 
+    --projection-expression "Description, RelatedItems[0], ProductReviews.FiveStar"
+```
 
 ### Condition Expressions
-For determining which items should be modified for data manipulation operations such as `PutItem`, `UpdateItem`, and `DeleteItem` calls.
+Conditional writes succeed only if the item attributes meet the expected conditions. Applies to `PutItem`, `UpdateItem`, and `DeleteItem`.
+
+Example `UpdateItem` operation using conditional writing:
+```
+aws dynamodb update-item \
+    --table-name ProductCatalog \
+    --key '{"Id":{"N":"1"}}' \
+    --update-expression "SET Price = :newval" \
+    --condition-expression "Price = :currval" \
+    --expression-attribute-values file://expression-attribute-values.json
+```
+
+The arguments for --expression-attribute-values are stored in the expression-attribute-values.json file:
+```
+{
+    ":newval":{"N":"8"},
+    ":currval":{"N":"10"} 
+}
+```
+
+The item with key Id=1 will have its Price updated to 8, only if the current Price value is 10.
 
 ## Managing Throughput
 DynamoDB *Provisioned Throughput* is measured in Capacity Units. A write capacity unit represents one write per second, for an item up to 1 KB in size. A read capacity unit represents one strongly consistent read per second, or two eventually consistent reads per second, for an item up to 4 KB in size.
