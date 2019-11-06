@@ -81,6 +81,10 @@ Whenever new platform versions are released, Elastic Beanstalk recommends one of
   2. Choose the Platform Version.
 ![](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/images/aeb-env-updateplatform-rollingon.png)
 * **Perform a Blue/Green Deployment** - recommended when updating to a different runtime, web server, or application server versions, or to a different major platform version. E.g. updating from *Python 2.7* to *Python 3.6*, or updating from *Java 7* to *Java 8*.
+  1. Create a new environment using the new target platform version and deploy the package to it.
+  2. Iteratively test and fix any compatibility issues and ensure any customisations made using configuration files work correctly in the new environment.
+  3. Swap CNAMEs between the old and new production environments.
+  4. Terminate the old production environment.
 
 # The Elastic Beanstalk CLI
 Provides a simple CLI for interacting with EB environments. All commands start with the `eb` prefix.
