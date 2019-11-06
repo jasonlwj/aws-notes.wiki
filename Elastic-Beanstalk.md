@@ -35,6 +35,9 @@ There are 2 options for adding an RDS instances to an Elastic Beanstalk environm
   * Launch the RDS instance independently then connect to the environment. Additional configuration steps required - security group & connection info.
   * Suitable for production environments.
 
+## Advanced Configuration
+You can add Elastic Beanstalk configuration files to a web application's source code to customise the AWS resources that it contains. Configuration files are `YAML`/`JSON`-formatted with a `.config` extension, placed in `/.ebextensions` located in the top level directory of the application source code bundle.
+
 ## Worker Environments
 You can offload long-running tasks to a dedicated *worker environment* to ensure the application stays responsive under load. Each instance runs a daemon process that reads from an SQS queue managed by Elastic Beanstalk. The daemon is responsible for pulling requests from an Amazon SQS queue and then sending the data to the web application running in the worker environment tier that will process those messages. If you have multiple instances in your worker environment tier, each instance has its own daemon, but they all read from the same Amazon SQS queue. The application running on the worker instance will then asynchronously process the long-running task.
 
@@ -54,23 +57,26 @@ cron:
    schedule: "0 23 * * *"
 ```
 
-# Deployments
+# Managing Environments
+## Deployments
 Elastic Beanstalk supports the several options for processing deployments.
 
-## All at once
+### All at once
 Deploy the new version to all instances simultaneously. All instances in the environment are out of services during deployment.
 
-## Rolling
+### Rolling
 Deploy the new version in batches (of instances). Each batch is taken out of service during deployment, while the remaining batches stay online. Reduced capacity during deployment as there are less instances running at once.
 
-## Rolling with additional batch
+### Rolling with additional batch
 Deploy the new version in batches, but first launch a new batch of instances to ensure full capacity during deployment.
 
-## Immutable
+### Immutable
 Deploy the new version to a fresh group of instances. Maintains full capacity, preferred option for mission critical production systems.
 
-# Advanced Configuration
-You can add Elastic Beanstalk configuration files to a web application's source code to customise the AWS resources that it contains. Configuration files are `YAML`/`JSON`-formatted with a `.config` extension, placed in `/.ebextensions` located in the top level directory of the application source code bundle.
+## Platform Updates
+Whenever new platform versions are released, Elastic Beanstalk recommends one of two methods for updating:
+* **Update your Environment's Platform Version** - recommended when updating to the latest platform version **without** a change in runtime, web server, or application versions, and without a change in the major platform version.
+* **Perform a Blue/Green Deployment** - recommended when updating to a different runtime, web server, or application server versions, or to a different major platform version. E.g. updating from *Python 2.7* to *Python 3.6*, or updating from *Java 7* to *Java 8*.
 
 # The Elastic Beanstalk CLI
 Provides a simple CLI for interacting with EB environments. All commands start with the `eb` prefix.
