@@ -76,6 +76,8 @@ Deploy the new version to a fresh group of instances. Maintains full capacity, p
 ## Platform Updates
 Whenever new platform versions are released, Elastic Beanstalk recommends one of two methods for updating:
 * **Update your Environment's Platform Version** - recommended when updating to the latest platform version **without** a change in runtime, web server, or application versions, and without a change in the major platform version.
+![](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/images/aeb-env-dashboard-changetonewplatform.png)
+![](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/images/aeb-env-updateplatform-rollingon.png)
 * **Perform a Blue/Green Deployment** - recommended when updating to a different runtime, web server, or application server versions, or to a different major platform version. E.g. updating from *Python 2.7* to *Python 3.6*, or updating from *Java 7* to *Java 8*.
 
 # The Elastic Beanstalk CLI
