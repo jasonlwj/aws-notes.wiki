@@ -9,7 +9,7 @@ AWS Lambda currently supports the following languages for its function code:
 * **Go**
 
 # Managing Functions
-##
+## Function Configuration
 In the AWS Lambda resource model, you choose the amount of memory you want for your function, and are allocated proportional CPU power and other resources. 
 
 ## Version Control
@@ -42,6 +42,13 @@ AWS dynamically scales function execution in response to increased traffic, up t
 `$ aws lambda put-function-concurrency --function-name my-function --reserved-concurrent-executions 100`
 
 Take note that AWS Lambda will keep the unreserved concurrency pool at a **minimum of 100** so that functions without specific limits can still process requests. Hence, your maximum total concurrent execution limits across all functions is 900.
+
+## Layers
+You can configure your Lambda function to pull in additional code and content in the form of layers. A layer is a ZIP archive that contains libraries, a custom runtime, or other dependencies. This allows using libraries without including them in your deployment package.
+
+![](https://d2908q01vomqb2.cloudfront.net/1b6453892473a467d07372d45eb05abc2031647a/2019/02/04/sam-layers-diag.png)
+
+A function can use up to 5 layers at a time. The total unzipped size of the function and all layers can't exceed the unzipped deployment package size limit of 250 MB.
 
 # Invoking Functions
 Lambda functions can be directly invoked, *synchronously* or *asynchronously*, via the Lambda console, Lambda API, AWS SDK, and AWS CLI.
