@@ -24,7 +24,9 @@ For services that don't send their own segments, like Amazon DynamoDB, X-Ray use
 The X-Ray SDK applies a sampling algorithm to determine which requests get traced. It consists of a *reservoir* size which is the fixed number of requests recorded per second, and a *rate* which is the percentage of remaining requests to record per second after the reservoir has been exhausted.
 
 Sampling formula:
-`reservoir size + ( (incoming requests per second - reservoir size) * fixed rate)`
+```
+reservoir size + ( (incoming requests per second - reservoir size) * fixed rate)
+```
 
 If an application has been configured with a reservoir size of 50 and a fixed rate of 10% to sample 100 incoming requests per second, then the total sampled requests per second is 55.
 
