@@ -114,8 +114,8 @@ DynamoDB can store a log of writes to a table in the form of *streams*. These ar
 When an item in the table is modified, `StreamViewType` determines what information is written to the stream for this table. Valid values are:
 
 * `KEYS_ONLY` - Only the key attributes of the modified item
-* `OLD_IMAGE` - The entire item after it was modified
-* `NEW_IMAGE` - The entire item before it was modified
+* `OLD_IMAGE` - The entire item before it was modified
+* `NEW_IMAGE` - The entire item after it was modified
 * `NEW_AND_OLD_IMAGES` - Both the new and old item images
 
 ![](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/images/streams-endpoints.png)
