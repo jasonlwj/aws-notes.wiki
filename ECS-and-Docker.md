@@ -8,7 +8,7 @@ A Docker *container* is a standardized unit of software development, containing 
 Images are typically built from a Dockerfile, a plain text file that specifies all of the components that are included in the container. These images are then stored in a registry from which they can be downloaded and run on your cluster.
 
 ## Task Definitions
-A *task definition* is a JSON file that desibes 1-10 containers that form the application. Task definitions specify various parameters for the application e.g. which containers to use, which launch type to use, which ports should be opened for your application, and what data volumes should be used with the containers in the task.
+A *task definition* is a JSON file that describes a logical grouping of 1-10 containers that form an application. E.g. for a custom blog engine, its task definition would specify a web server, an application server, and an in-memory cache, each in their own container. Task definitions specify various parameters for the application e.g. which containers to use, which launch type to use, which ports should be opened for your application, and what data volumes should be used with the containers in the task.
 
 Example of a task definition containing a single container that runs an NGINX web server using the Fargate launch type:
 ```json
