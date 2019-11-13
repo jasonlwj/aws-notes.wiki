@@ -39,6 +39,9 @@ Depending on the resource, the default 1000 page size may be too high and cause 
 * `--page-size`: Set the number of items per page. Set to a lower number to prevent 'Timed Out' errors, however the CLI will end up making more calls to the API.
 * `--max-items`: Set the max number of items to return to the CLI. Will not return all items.
 
+### Working with Server Certificates
+To enable HTTPS connections to your application in AWS, an SSL/TLS *server certificate* is required. **AWS Certificate Manager (ACM)** can provision, manage and deploy your server certificates (supported in select regions only). In regions not supported by ACM, use **IAM certificate store** instead.
+
 ## Roles
 * Assigned to trusted entities and provides temporary access to AWS resources. Types of trusted entities:
   * AWS service e.g EC2, Lambda
