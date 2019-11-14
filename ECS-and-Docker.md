@@ -74,6 +74,20 @@ Amazon ECS supports the following task placement strategies:
 ]
 ```
 
+### Cluster Query Language
+The *Cluster Query Language* allows you to specify a group of containers on which ECS can run its tasks on.
+
+Examples:
+```
+attribute:ecs.instance-type == t2.small
+```
+```
+attribute:ecs.instance-type =~ g2.* and attribute:ecs.availability-zone != us-east-1d
+```
+```
+registeredAt < 2018-02-13
+```
+
 ## Clusters
 A cluster is a **logical** grouping of resources. ECS downloads your container images from a specified registry, and runs those images within your cluster. The Amazon ECS *container agent* runs on each infrastructure resource within a cluster. It sends information about the resource's current running tasks and resource utilization to ECS, and starts and stops tasks whenever it receives a request from ECS.
 
