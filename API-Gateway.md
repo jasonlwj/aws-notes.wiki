@@ -10,9 +10,9 @@ An API method embodies a *method request* and a *method response*. For input, yo
 
 ## Gateway Responses
 | Gateway response type	| Default status code | Description |
-| ------------- | ------------- | --- |
-| INTEGRATION_FAILURE  | **504**  | The gateway response for an integration failed error. If the response type is unspecified, this response defaults to the DEFAULT_5XX type. |
-| INTEGRATION_TIMEOUT  | **504**  | The gateway response for an integration timed out error. If the response type is unspecified, this response defaults to the DEFAULT_5XX type. |
+| ------------- | ------------- | ------------- |
+| INTEGRATION_FAILURE  | **504**  | Integration failed. |
+| INTEGRATION_TIMEOUT  | **504**  | Integration took too long to respond. |
 
 ## Importing APIs
 The **API Gateway Import** feature can import an API from an external Swagger v2.0 definiton file. This can be done via the AWS Console or through a HTTP request; a POST request with the Swagger definition in the payload will create a new API, and a PUT request will update an existing API.
