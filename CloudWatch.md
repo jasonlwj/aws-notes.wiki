@@ -24,7 +24,7 @@ When you create an alarm, you specify three settings to enable CloudWatch to eva
 ![](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/images/alarm_graph.png)
 
 # Using Metrics
-By default, several services provide free metrics for resources (e.g. EC2 instances, EBS volumes). You can also enable detailed monitoring, or publish your own application metrics. **Metric data is kept for 15 months.**
+By default, several services provide free metrics for resources (e.g. EC2 instances, EBS volumes). You can also enable detailed monitoring, or publish your own application metrics. **Metric data is kept for 15 months.** CloudWatch does not monitor the memory, swap, and disk space utilization of your instances. If you need to track these metrics, you can install custom CloudWatch monitoring scripts to your instances.
 
 ## Publishing Custom Metrics
 Publish your own metrics via the AWS CLI or API, by calling `PutMetricData`. 
