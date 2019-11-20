@@ -29,6 +29,8 @@ Lambda@Edge is an extension of AWS Lambda, and lets you execute functions that c
 * When CloudFront receives a response from the origin (origin response)
 * Before CloudFront returns the response to the viewer (viewer response)
 
+![](https://docs.aws.amazon.com/lambda/latest/dg/images/cloudfront-events-that-trigger-lambda-functions.png)
+
 Lambda@Edge use cases include:
 
 * A Lambda function can inspect cookies and rewrite URLs so that users see different versions of a site for A/B testing.
