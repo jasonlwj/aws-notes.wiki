@@ -25,6 +25,15 @@ A Kinesis data stream stores records from 24 hours by default. `IncreaseStreamRe
 
 The *Kinesis Client Library* runs on each consumer instance and ensures that for each shard in the Kinesis stream, there is a record processor. Shards are distributed equally across all consumer instances e.g. for a Kinesis stream with 6 shards and 2 consumer instances, the KCL will create 3 record processors per consumer instance, each handling a separate shard. An Autoscaling group can be used to provision consumer instances based on instance CPU utilisation.
 
+## Terminology and Concepts
+*Producers* are responsible for putting records into a Kinesis data stream by calling the `client.PutRecord` or `client.PutRecords` API. E.g. A web server sends log data to a stream. 
+
+The producer must specify a *partition key* string value with each sent record. The *partition key* gets hashed into a 128-bit integer value (aka the *sequence number*), which is used to map the associated data record to a *shard*. A *shard* is the sequence of data records which have been grouped together based on the records' sequence numbers. 
+
+Each shard can support up to 5 reads per second at 2MB/s and 1000 writes per second at 1MB/s. Each shard also represents a fixed unit of capacity within a *Kinesis data stream*.
+
+*Consumers* read the output from a Kinesis data stream for processing. These commonly run on a fleet of EC2 instances.
+
 # Kinesis Firehose
 No dealing with shards/consumers, Firehose sends stream data directly to destinations such as S3, Redshift, Elasticsearch, or Splunk.
 
