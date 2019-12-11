@@ -21,7 +21,7 @@ To push a Docker image to an ECR repository, run the following commands (can be 
 `docker push 725350006743.dkr.ecr.ap-southeast-2.amazonaws.com/myimagerepo:latest`
 
 ### Using CodeBuild for building Docker images
-Amazon CodeBuild can be used to build Docker images and push then to ECR. The commands are placed in **either** a `buildpsec.yml` file located in the source code root directory, or within the console form when launching a build.
+Amazon CodeBuild can be used to build Docker images and push them to ECR. The commands are placed in **either** a `buildpsec.yml` file located in the source code root directory, or within the console form when launching a build.
 
 ## Task Definitions
 A *task definition* is a JSON file that describes a logical grouping of 1-10 containers that form an application. E.g. for a custom blog engine, its task definition would specify a web server, an application server, and an in-memory cache, each in their own container. Task definitions specify various parameters for the application e.g. which containers to use, which launch type to use, which ports should be opened for your application, and what data volumes should be used with the containers in the task.
