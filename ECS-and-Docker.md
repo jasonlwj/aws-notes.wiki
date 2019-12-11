@@ -7,6 +7,22 @@ A Docker *container* is a standardized unit of software development, containing 
 
 Images are typically built from a Dockerfile, a plain text file that specifies all of the components that are included in the container. These images are then stored in a registry from which they can be downloaded and run on your cluster.
 
+### ECR (Elastic Container Registry)
+Amazon ECR is the AWS Docker registry service. Devs can use the Docker CLI to push, pull, and manage images.
+
+To push a Docker image to an ECR repository, run the following commands (can be copied from the AWS console):
+1. Authenticate your Docker client to your registry.
+`$(aws ecr get-login --no-include-email --region ap-southeast-2)`
+2. Build the Docker image.
+`docker build -t myimagerepo .`
+3. Tag the image so it can be pushed to the repository.
+`docker tag myimagerepo:latest 725350006743.dkr.ecr.ap-southeast-2.amazonaws.com/myimagerepo:latest`
+4. Push the image to the repository.
+`docker push 725350006743.dkr.ecr.ap-southeast-2.amazonaws.com/myimagerepo:latest`
+
+### Using CodeBuild for building Docker images
+Amazon CodeBuild can be used to build Docker images and push then to ECR. The commands are placed in **either** a `buildpsec.yml` file located in the source code root directory, or within the console form when launching a build.
+
 ## Task Definitions
 A *task definition* is a JSON file that describes a logical grouping of 1-10 containers that form an application. E.g. for a custom blog engine, its task definition would specify a web server, an application server, and an in-memory cache, each in their own container. Task definitions specify various parameters for the application e.g. which containers to use, which launch type to use, which ports should be opened for your application, and what data volumes should be used with the containers in the task.
 
@@ -92,20 +108,3 @@ registeredAt < 2018-02-13
 A cluster is a **logical** grouping of resources. ECS downloads your container images from a specified registry, and runs those images within your cluster. The Amazon ECS *container agent* runs on each infrastructure resource within a cluster. It sends information about the resource's current running tasks and resource utilization to ECS, and starts and stops tasks whenever it receives a request from ECS.
 
 ![](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/images/overview-containeragent-fargate.png)
-
-# Integration with other AWS services
-## ECR (Elastic Container Registry)
-Amazon ECR is a managed AWS Docker registry service. Developers can use the Docker CLI to push, pull, and manage images.
-
-To push a Docker image to an ECR repository, run the following commands (can be copied from the AWS console):
-1. Authenticate your Docker client to your registry.
-`$(aws ecr get-login --no-include-email --region ap-southeast-2)`
-2. Build the Docker image.
-`docker build -t myimagerepo .`
-3. Tag the image so it can be pushed to the repository.
-`docker tag myimagerepo:latest 725350006743.dkr.ecr.ap-southeast-2.amazonaws.com/myimagerepo:latest`
-4. Push the image to the repository.
-`docker push 725350006743.dkr.ecr.ap-southeast-2.amazonaws.com/myimagerepo:latest`
-
-## CodeBuild
-Amazon CodeBuild can be used to build Docker images and push then to an ECR repository. The commands are placed in **either** a `buildpsec.yml` file located in the source code root directory, or within the console form when launching a build.
